@@ -13,15 +13,29 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" 
 
   return (
     <article className="listing" id={l.id} aria-labelledby={`name-${l.id}`}>
+      <span className="kind" data-kind={l.kind}>{t.kinds[l.kind]}</span>
       <Heading className="listing-name" id={`name-${l.id}`}>
         {l.name}
       </Heading>
       <p className="listing-summary">{l.summary}</p>
-      {(l.address || l.hours) && (
-        <p className="listing-meta">
-          {l.address}
-          {l.address && l.hours && " · "}
-          {l.hours && `${t.hours}: ${l.hours}`}
+
+      <p className="detail-title">{t.helpsWithTitle}</p>
+      <ul className="helps">
+        {l.helpsWith.map((h) => (
+          <li key={h}>{h}</li>
+        ))}
+      </ul>
+      {l.eligibility && (
+        <>
+          <p className="detail-title">{t.whoTitle}</p>
+          <p className="who">{l.eligibility}</p>
+        </>
+      )}
+      {(l.address || l.hours || l.languages.length > 0) && (
+        <p className="listing-meta" style={{ marginTop: 10 }}>
+          {[l.address, l.hours && `${t.hours}: ${l.hours}`, l.languages.length > 0 && `${t.languagesLabel}: ${l.languages.join(", ")}`]
+            .filter(Boolean)
+            .join(" · ")}
         </p>
       )}
 

@@ -39,6 +39,9 @@ type Msg = {
   hours: string;
   callLabel: string;
   source: string;
+  helpsWith: string;
+  who: string;
+  kinds: Record<"legal_aid" | "hotline" | "info_center", string>;
 };
 
 const en: Msg = {
@@ -52,10 +55,10 @@ const en: Msg = {
   courtSoon:
     "With court in the next 2 days, call the Right to Counsel line now: (718) 557-1379 or (212) 962-4795, Mon-Fri 9am-5pm. If you are already in the courthouse, ask the clerk about a free lawyer.",
   issueMenu:
-    "What do you need help with?\n1 Housing (eviction, repairs, landlord)\n2 Benefits (SNAP, cash assistance, Medicaid)\n3 Money or job (debt, unpaid wages)\n4 Immigration\n5 Something else",
-  issueUnclear: "Sorry, I didn't catch that. Reply with a number from 1 to 5.",
+    "What do you need help with?\n1 Housing (eviction, repairs, landlord)\n2 Benefits (SNAP, cash assistance, Medicaid)\n3 Work & jobs (unpaid wages, firing)\n4 Money & debt (debt collectors, bankruptcy)\n5 Immigration\n6 Something else",
+  issueUnclear: "Sorry, I didn't catch that. Reply with a number from 1 to 6.",
   outOfScope:
-    "This guide covers housing, benefits, money or job problems, and immigration referrals in Brooklyn. For other help, call 311 or search the free legal directory at lawhelpny.org.",
+    "This guide covers housing, benefits, work, money and debt problems, and immigration help in Brooklyn. For other help, call 311 or search the free legal directory at lawhelpny.org.",
   zipAsk: "What's your Brooklyn ZIP code? Reply SKIP to skip.",
   zipNotBrooklyn: "That ZIP isn't in Brooklyn. This guide covers Brooklyn only, so here are options open to all of NYC.",
   zipInvalid: "Please reply with a 5-digit ZIP code, or SKIP.",
@@ -75,6 +78,9 @@ const en: Msg = {
   hours: "Hours",
   callLabel: "Call",
   source: "Source",
+  helpsWith: "Helps with",
+  who: "Who",
+  kinds: { legal_aid: "Free lawyers", hotline: "City hotline", info_center: "Legal information, not lawyers" },
 };
 
 const es: Msg = {
@@ -87,10 +93,10 @@ const es: Msg = {
   courtSoon:
     "Con corte en los próximos 2 días, llame ahora a la línea de Derecho a Abogado: (718) 557-1379 o (212) 962-4795, lunes a viernes de 9am a 5pm. Si ya está en la corte, pregunte al secretario por un abogado gratis.",
   issueMenu:
-    "¿Con qué necesita ayuda?\n1 Vivienda (desalojo, reparaciones, casero)\n2 Beneficios (SNAP, asistencia en efectivo, Medicaid)\n3 Dinero o trabajo (deudas, salarios no pagados)\n4 Inmigración\n5 Otra cosa",
-  issueUnclear: "Perdón, no entendí. Responda con un número del 1 al 5.",
+    "¿Con qué necesita ayuda?\n1 Vivienda (desalojo, reparaciones, casero)\n2 Beneficios (SNAP, asistencia en efectivo, Medicaid)\n3 Trabajo y empleo (salarios no pagados, despidos)\n4 Dinero y deudas (cobradores, bancarrota)\n5 Inmigración\n6 Otra cosa",
+  issueUnclear: "Perdón, no entendí. Responda con un número del 1 al 6.",
   outOfScope:
-    "Esta guía cubre vivienda, beneficios, problemas de dinero o trabajo, y referidos de inmigración en Brooklyn. Para otra ayuda, llame al 311 o busque en lawhelpny.org.",
+    "Esta guía cubre vivienda, beneficios, trabajo, dinero y deudas, y ayuda de inmigración en Brooklyn. Para otra ayuda, llame al 311 o busque en lawhelpny.org.",
   zipAsk: "¿Cuál es su código postal de Brooklyn? Responda SALTAR para omitir.",
   zipNotBrooklyn: "Ese código postal no es de Brooklyn. Esta guía solo cubre Brooklyn, así que aquí hay opciones para toda la ciudad.",
   zipInvalid: "Responda con un código postal de 5 dígitos, o SALTAR.",
@@ -110,6 +116,9 @@ const es: Msg = {
   hours: "Horario",
   callLabel: "Llame",
   source: "Fuente",
+  helpsWith: "Ayuda con",
+  who: "Quién",
+  kinds: { legal_aid: "Abogados gratis", hotline: "Línea de la ciudad", info_center: "Información legal, no abogados" },
 };
 
 export const MESSAGES: Record<Lang, Msg> = { en, es };

@@ -4,7 +4,7 @@ import { listing, NOW } from "./fixtures";
 
 const listings = [
   listing({ id: "a", name: "Alpha Housing Law", kind: "legal_aid" }),
-  listing({ id: "b", name: "Beta Tenant Line", kind: "intake_line", citywide: true }),
+  listing({ id: "b", name: "Beta Tenant Line", kind: "hotline", citywide: true }),
   listing({ id: "c", name: "Gamma Housing", verifications: [{ date: "2026-10-01", method: "phone_call", by: "v" }] }),
   listing({ id: "d", name: "Delta Housing" }),
   listing({ id: "x", name: "Unverified Org", verifications: [{ date: "2026-12-01", method: "directory_import", by: "seed" }] }),
@@ -48,10 +48,12 @@ describe("conversation engine", () => {
     expect(run(["menu", "1", "2"]).last).toContain("(718) 557-1379");
   });
 
-  it("returns up to 3 verified listings, intake lines first, then pages with MORE", () => {
+  it("returns up to 3 verified listings, free lawyers before hotlines, then pages with MORE", () => {
     const { all, state } = run(["menu", "1", "3", "1", "11226"]);
     const results = all.at(-1)!.join("\n");
-    expect(results).toContain("1. Beta Tenant Line");
+    expect(results).toContain("1. Alpha Housing Law");
+    expect(results).toContain("(Free lawyers)");
+    expect(results).toContain("Helps with: Eviction cases");
     expect(results).toContain("Phone-checked");
     expect(results).not.toContain("Unverified Org");
     expect(state.shown).toBe(3);
@@ -77,7 +79,12 @@ describe("conversation engine", () => {
   });
 
   it("explains out-of-scope requests instead of guessing", () => {
-    expect(run(["menu", "1", "3", "5"]).last).toContain("311");
+    expect(run(["menu", "1", "3", "6"]).last).toContain("311");
+  });
+
+  it("keeps work and debt as separate menu choices", () => {
+    expect(run(["menu", "1", "3", "3"]).state.issue).toBe("work");
+    expect(run(["menu", "1", "3", "4"]).state.issue).toBe("debt");
   });
 
   it("accepts free text in place of the menu", () => {
@@ -91,7 +98,7 @@ describe("conversation engine", () => {
   });
 
   it("CALL repeats the numbers already sent", () => {
-    const { state } = run(["menu", "1", "3", "4", "skip"]);
+    const { state } = run(["menu", "1", "3", "5", "skip"]);
     expect(respond(state, "call", opts).replies[0]).toContain("Immigration Help: (555) 010-0000");
   });
 

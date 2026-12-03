@@ -2,16 +2,24 @@ import { freshness, lastCheck, lastHumanVerification } from "../directory/freshn
 import type { Listing } from "../directory/types";
 import { formatDate, MESSAGES, type Lang } from "../i18n/messages";
 
-/** One listing as a single text message: name, what they do, how to reach them, source and date. */
+/**
+ * One listing as a single text message: what kind of help it is, what they
+ * help with, who qualifies, how to reach them, and the source and date.
+ */
 export function formatListing(listing: Listing, lang: Lang, n: number, now?: Date): string {
   const m = MESSAGES[lang];
-  const summary = listing.summary[lang] ?? listing.summary.en;
   const human = lastHumanVerification(listing);
   const check = human ?? lastCheck(listing);
   const status = freshness(listing, now);
 
-  const lines = [`${n}. ${listing.name}`, summary, `${m.callLabel}: ${listing.phone}`];
-  if (listing.hours) lines.push(`${m.hours}: ${listing.hours}`);
+  const lines = [
+    `${n}. ${listing.name}`,
+    `(${m.kinds[listing.kind]})`,
+    `${m.helpsWith}: ${listing.helpsWith[lang].join("; ")}`,
+  ];
+  if (listing.eligibility) lines.push(`${m.who}: ${listing.eligibility[lang]}`);
+  lines.push(`${m.callLabel}: ${listing.phone}`);
+  if (listing.hours) lines.push(`${m.hours}: ${listing.hours[lang]}`);
   if (listing.address) lines.push(listing.address);
   lines.push(`${m.source}: ${hostOf(listing.sources[0].url)}`);
   if (check) {

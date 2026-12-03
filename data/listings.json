@@ -2,195 +2,683 @@
   {
     "id": "nyc-right-to-counsel",
     "name": "NYC Right to Counsel intake (Office of Civil Justice)",
-    "kind": "intake_line",
-    "issueAreas": ["housing"],
+    "kind": "hotline",
+    "issueAreas": [
+      "housing"
+    ],
     "summary": {
-      "en": "Free lawyer for eligible tenants facing eviction in Housing Court, whatever your immigration status.",
-      "es": "Abogado gratis para inquilinos elegibles con un caso de desalojo en la Corte de Vivienda, sin importar su estatus migratorio."
+      "en": "The city's line for free lawyers for tenants facing eviction in Housing Court. Also: (212) 962-4795, or call 311 and ask for the Tenant Helpline.",
+      "es": "La línea de la ciudad para abogados gratis para inquilinos con un caso de desalojo en la Corte de Vivienda. También: (212) 962-4795, o llame al 311 y pida la Línea de Ayuda para Inquilinos."
+    },
+    "helpsWith": {
+      "en": [
+        "Eviction cases in Housing Court",
+        "Checking if you qualify for a free lawyer",
+        "Connecting you with a tenant legal services provider"
+      ],
+      "es": [
+        "Casos de desalojo en la Corte de Vivienda",
+        "Ver si califica para un abogado gratis",
+        "Conectarle con un proveedor de servicios legales para inquilinos"
+      ]
+    },
+    "eligibility": {
+      "en": "NYC tenants facing eviction. Free lawyers depend on household income. Immigration status doesn't matter.",
+      "es": "Inquilinos de NYC con un caso de desalojo. El abogado gratis depende de los ingresos del hogar. El estatus migratorio no importa."
     },
     "phone": "(718) 557-1379",
-    "hours": "Mon-Fri 9am-5pm",
+    "hours": {
+      "en": "Mon–Fri 9am–5pm",
+      "es": "Lun–vie 9am–5pm"
+    },
     "citywide": true,
-    "eligibility": "Based on household income and size. Holdover, nonpayment and NYCHA termination cases.",
     "sources": [
-      { "label": "NY Courts: About Universal Access", "url": "https://ww2.nycourts.gov/courts/nyc/housing/aboutUniversalAccess.shtml" },
-      { "label": "NY Courts: Free Lawyers for Tenants", "url": "https://www.nycourts.gov/new-york-city-housing-court/universal-access-legal-services-law" }
+      {
+        "label": "NY Courts: About Universal Access",
+        "url": "https://ww2.nycourts.gov/courts/nyc/housing/aboutUniversalAccess.shtml"
+      },
+      {
+        "label": "NY Courts: Free Lawyers for Tenants",
+        "url": "https://www.nycourts.gov/new-york-city-housing-court/universal-access-legal-services-law"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed", "note": "Number and hours taken from the NY Courts page. Needs a phone check." }
-    ],
-    "openQuestions": ["Second number (212) 962-4795 also listed; confirm which to show first."]
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Both numbers, hours and 311 Tenant Helpline confirmed on NY Courts page."
+      }
+    ]
   },
   {
     "id": "bka-brooklyn-legal-services-a",
-    "name": "Brooklyn Legal Services Corporation A",
+    "name": "Brooklyn Legal Services Corporation A (Brooklyn A)",
     "kind": "legal_aid",
-    "issueAreas": ["housing", "debt_jobs"],
+    "issueAreas": [
+      "housing"
+    ],
     "summary": {
-      "en": "Nonprofit legal help with housing, including Right to Counsel cases, and consumer and economic issues.",
-      "es": "Ayuda legal sin fines de lucro con vivienda, incluidos casos de Derecho a Abogado, y problemas de consumo y económicos."
+      "en": "Neighborhood-based nonprofit lawyers for low-income Brooklyn tenants.",
+      "es": "Abogados sin fines de lucro del vecindario para inquilinos de bajos ingresos en Brooklyn."
+    },
+    "helpsWith": {
+      "en": [
+        "Eviction defense in Housing Court",
+        "Right to Counsel cases",
+        "Tenant rights problems"
+      ],
+      "es": [
+        "Defensa contra desalojos en la Corte de Vivienda",
+        "Casos de Derecho a Abogado",
+        "Problemas de derechos de inquilinos"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income Brooklyn residents.",
+      "es": "Residentes de Brooklyn de bajos ingresos."
     },
     "phone": "(718) 487-2300",
-    "address": "260 Broadway, Brooklyn, NY 11211",
+    "address": "260 Broadway, 2nd Floor, Brooklyn, NY 11211",
+    "hours": {
+      "en": "Mon–Fri 9am–5pm",
+      "es": "Lun–vie 9am–5pm"
+    },
     "sources": [
-      { "label": "NYC HRA tenant legal services providers", "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf" },
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9245" }
+      {
+        "label": "NYC HRA tenant legal services providers",
+        "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf"
+      },
+      {
+        "label": "NY Courts: Kings County legal services list",
+        "url": "https://nycourts.gov/courts/AD2/pdf/Term/2024%20KINGS%20COUNTYLEGALSERVICES%20.pdf"
+      },
+      {
+        "label": "Brooklyn A: Can Brooklyn A help me?",
+        "url": "https://bka.org/?p=8705"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Phone, 2nd Floor and Mon–Fri 9–5 confirmed on NY Courts list; housing confirmed on HRA list."
+      }
     ],
-    "openQuestions": ["Suite listed as both 'Suite 2' and '2nd Floor'.", "Intake hours and languages not yet confirmed."]
+    "openQuestions": [
+      "Consumer, benefits or employment help not confirmed; ask by phone before adding those categories.",
+      "Second office at 1471 Fulton Street (Bed-Stuy): confirm ZIP and hours."
+    ]
   },
   {
     "id": "lsnyc-brooklyn",
-    "name": "Legal Services NYC - Brooklyn",
+    "name": "Legal Services NYC: Brooklyn Legal Services",
     "kind": "legal_aid",
-    "issueAreas": ["housing", "benefits", "debt_jobs"],
+    "issueAreas": [
+      "housing",
+      "benefits",
+      "work",
+      "debt"
+    ],
     "summary": {
-      "en": "Free civil legal help for low-income New Yorkers, including housing, benefits and work problems.",
-      "es": "Ayuda legal civil gratis para neoyorquinos de bajos ingresos, incluida vivienda, beneficios y problemas de trabajo."
+      "en": "Free civil lawyers for low-income Brooklyn residents, through one citywide hotline.",
+      "es": "Abogados civiles gratis para residentes de Brooklyn de bajos ingresos, a través de una línea para toda la ciudad."
+    },
+    "helpsWith": {
+      "en": [
+        "Housing and eviction",
+        "Government benefits",
+        "Consumer debt",
+        "Problems at work",
+        "Family law and domestic violence"
+      ],
+      "es": [
+        "Vivienda y desalojo",
+        "Beneficios del gobierno",
+        "Deudas de consumo",
+        "Problemas en el trabajo",
+        "Derecho de familia y violencia doméstica"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income Brooklyn residents. Intake depends on availability.",
+      "es": "Residentes de Brooklyn de bajos ingresos. La admisión depende de la disponibilidad."
     },
     "phone": "(917) 661-4500",
     "address": "105 Court Street, 4th Floor, Brooklyn, NY 11201",
+    "hours": {
+      "en": "Hotline Mon–Fri 9:30am–4pm",
+      "es": "Línea lun–vie 9:30am–4pm"
+    },
+    "languages": [
+      "Any language"
+    ],
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9717" },
-      { "label": "NYC HRA tenant legal services providers", "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf" }
+      {
+        "label": "Legal Services NYC: Contact us",
+        "url": "https://legalservicesnyc.org/contact-us"
+      },
+      {
+        "label": "Legal Services NYC: Brooklyn",
+        "url": "https://www.legalservicesnyc.org/our-program/brooklyn?id=264"
+      },
+      {
+        "label": "WomensLaw: NYC legal assistance (practice areas)",
+        "url": "https://www.womenslaw.org/find-help/ny/finding-lawyer/new-york-city-legal-assistance/K"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Hotline number, hours and 'all languages' confirmed on LSNYC site. Practice areas from WomensLaw."
+      }
     ],
-    "openQuestions": ["Confirm benefits practice and intake hours by phone."]
+    "openQuestions": [
+      "Confirm practice areas on LSNYC's own site or by phone."
+    ]
   },
   {
     "id": "camba-legal-housing",
-    "name": "CAMBA Legal Services - Housing Unit",
+    "name": "CAMBA Legal Services: Housing",
     "kind": "legal_aid",
-    "issueAreas": ["housing"],
+    "issueAreas": [
+      "housing"
+    ],
     "summary": {
-      "en": "Free legal help for Brooklyn tenants, including eviction defense.",
-      "es": "Ayuda legal gratis para inquilinos de Brooklyn, incluida la defensa contra desalojos."
+      "en": "Free lawyers for Brooklyn families at risk of eviction or foreclosure.",
+      "es": "Abogados gratis para familias de Brooklyn en riesgo de desalojo o ejecución hipotecaria."
+    },
+    "helpsWith": {
+      "en": [
+        "Housing Court cases and eviction advice",
+        "Welfare and NYCHA fair hearings when your housing is at risk",
+        "Foreclosure prevention"
+      ],
+      "es": [
+        "Casos en la Corte de Vivienda y consejos sobre desalojo",
+        "Audiencias imparciales de asistencia social y NYCHA cuando su vivienda está en riesgo",
+        "Prevención de ejecuciones hipotecarias"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income and working New Yorkers below the NYC self-sufficiency standard. By appointment.",
+      "es": "Neoyorquinos de bajos ingresos y trabajadores por debajo del estándar de autosuficiencia de NYC. Con cita."
     },
     "phone": "(718) 287-0010",
-    "address": "20 Snyder Ave, Brooklyn, NY 11226",
+    "address": "20 Snyder Avenue, Suite 202, Brooklyn, NY 11226",
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9245" },
-      { "label": "NYC HRA tenant legal services providers", "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf" }
+      {
+        "label": "LawHelpNY: CAMBA Legal Services Housing Unit",
+        "url": "https://www.lawhelpny.org/organization/camba-legal-services-housing-unit"
+      },
+      {
+        "label": "CAMBA Legal Services",
+        "url": "https://www.camba.org/programs/legalservices"
+      },
+      {
+        "label": "NYC HRA tenant legal services providers",
+        "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Phone on HRA list and CAMBA site; Suite 202 and fair hearings on LawHelpNY."
+      }
+    ],
+    "openQuestions": [
+      "Confirm intake hours by phone."
     ]
   },
   {
     "id": "camba-legal-immigration",
-    "name": "CAMBA Legal Services - Immigration Assistance",
+    "name": "CAMBA Legal Services: Immigration",
     "kind": "legal_aid",
-    "issueAreas": ["immigration"],
+    "issueAreas": [
+      "immigration"
+    ],
     "summary": {
-      "en": "Nonprofit immigration legal help in Brooklyn.",
-      "es": "Ayuda legal de inmigración sin fines de lucro en Brooklyn."
+      "en": "Free, city-funded immigration legal help in Brooklyn.",
+      "es": "Ayuda legal de inmigración gratis y financiada por la ciudad en Brooklyn."
+    },
+    "helpsWith": {
+      "en": [
+        "Citizenship and naturalization",
+        "TPS and DACA",
+        "Help with forms and filings to USCIS",
+        "Representation at asylum interviews and in immigration court"
+      ],
+      "es": [
+        "Ciudadanía y naturalización",
+        "TPS y DACA",
+        "Ayuda con formularios y trámites ante USCIS",
+        "Representación en entrevistas de asilo y en la corte de inmigración"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income New Yorkers. Immigration status doesn't matter.",
+      "es": "Neoyorquinos de bajos ingresos. El estatus migratorio no importa."
     },
     "phone": "(718) 940-6311",
-    "address": "20 Snyder Ave, Brooklyn, NY 11226",
+    "address": "20 Snyder Avenue, Brooklyn, NY 11226",
+    "hours": {
+      "en": "Mon–Fri 10am–5pm",
+      "es": "Lun–vie 10am–5pm"
+    },
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9322" }
+      {
+        "label": "NYC MOIA: Brooklyn immigration legal services flyer (Jan 2026)",
+        "url": "https://www.nyc.gov/assets/immigrants/downloads/pdf/English_BK_Updated_Legal_Services_Flyer_Jan26.pdf"
+      },
+      {
+        "label": "CAMBA Legal Services",
+        "url": "https://www.camba.org/programs/legalservices"
+      },
+      {
+        "label": "ImmigrationLawHelp: CAMBA Legal Services",
+        "url": "https://www.immigrationlawhelp.org/organization.393151-Camba_Legal_Services"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Phone and Mon–Fri 10–5 on NYC MOIA flyer (Jan 2026). Services from CAMBA site and ImmigrationLawHelp."
+      }
     ],
-    "openQuestions": ["Confirm DOJ recognition/accredited representatives before going live."]
+    "openQuestions": [
+      "CAMBA's site says immigration appointments go through 311 (ActionNYC); confirm whether to call CAMBA directly."
+    ]
   },
   {
     "id": "catholic-migration-services-brooklyn",
-    "name": "Catholic Migration Services - Brooklyn Office",
+    "name": "Catholic Migration Services: Brooklyn Office",
     "kind": "legal_aid",
-    "issueAreas": ["immigration"],
+    "issueAreas": [
+      "immigration",
+      "housing",
+      "work"
+    ],
     "summary": {
-      "en": "Nonprofit legal services for immigrants in Brooklyn.",
-      "es": "Servicios legales sin fines de lucro para inmigrantes en Brooklyn."
+      "en": "Free nonprofit lawyers for low-income immigrants in Brooklyn and Queens, of any faith.",
+      "es": "Abogados gratis sin fines de lucro para inmigrantes de bajos ingresos en Brooklyn y Queens, de cualquier religión."
+    },
+    "helpsWith": {
+      "en": [
+        "Immigration: citizenship, green cards, family petitions, asylum, DACA",
+        "Housing problems for immigrant tenants",
+        "Immigrant workers' rights"
+      ],
+      "es": [
+        "Inmigración: ciudadanía, residencia, peticiones familiares, asilo, DACA",
+        "Problemas de vivienda para inquilinos inmigrantes",
+        "Derechos de trabajadores inmigrantes"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income immigrants living in Brooklyn or Queens, regardless of religion or immigration status.",
+      "es": "Inmigrantes de bajos ingresos que viven en Brooklyn o Queens, sin importar religión ni estatus migratorio."
     },
     "phone": "(718) 236-3000",
     "address": "191 Joralemon Street, 4th Floor, Brooklyn, NY 11201",
+    "languages": [
+      "Any language"
+    ],
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9251" }
+      {
+        "label": "LawHelpNY: Catholic Migration Services",
+        "url": "https://www.lawhelpny.org/organization/catholic-migration-services-bklyn"
+      },
+      {
+        "label": "Catholic Migration Services",
+        "url": "https://catholicmigration.org"
+      },
+      {
+        "label": "Immigration Advocates directory (BIA recognized)",
+        "url": "https://mail.probono.net/friday/directory/organization.393169"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Address, phone, Brooklyn/Queens and immigration/housing/employment on LawHelpNY; BIA recognized per Immigration Advocates directory."
+      }
     ],
-    "openQuestions": ["Also appears under other LawHelpNY topics; confirm full list of issue areas."]
+    "openQuestions": [
+      "Confirm intake hours by phone."
+    ]
+  },
+  {
+    "id": "nyc-immigration-legal-support-hotline",
+    "name": "NYC Immigration Legal Support Hotline (MOIA)",
+    "kind": "hotline",
+    "issueAreas": [
+      "immigration"
+    ],
+    "summary": {
+      "en": "The city's free, confidential line for safe immigration legal help. You can also call 311 and say \"Immigration Legal.\"",
+      "es": "La línea gratis y confidencial de la ciudad para ayuda legal de inmigración segura. También puede llamar al 311 y decir \"Immigration Legal\"."
+    },
+    "helpsWith": {
+      "en": [
+        "Answers to immigration policy questions",
+        "Finding free, safe, city-funded immigration lawyers",
+        "Help in your language"
+      ],
+      "es": [
+        "Respuestas a preguntas sobre políticas de inmigración",
+        "Encontrar abogados de inmigración gratis, seguros y financiados por la ciudad",
+        "Ayuda en su idioma"
+      ]
+    },
+    "eligibility": {
+      "en": "All New Yorkers. Immigration status doesn't matter.",
+      "es": "Todos los neoyorquinos. El estatus migratorio no importa."
+    },
+    "phone": "(800) 354-0365",
+    "languages": [
+      "Any language"
+    ],
+    "citywide": true,
+    "sources": [
+      {
+        "label": "NYC MOIA: Immigration Legal Support Centers",
+        "url": "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-centers.page"
+      }
+    ],
+    "verifications": [
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Number and 311 option confirmed on NYC MOIA page (last updated 12/23/2025)."
+      }
+    ],
+    "openQuestions": [
+      "Hours not listed on the MOIA page; confirm by phone."
+    ]
   },
   {
     "id": "legal-hand-brownsville",
     "name": "Legal Hand Call-In Center serving Brownsville",
     "kind": "info_center",
-    "issueAreas": ["housing", "benefits", "debt_jobs"],
+    "issueAreas": [
+      "housing",
+      "benefits",
+      "work"
+    ],
     "summary": {
-      "en": "Neighborhood center where trained community volunteers share legal information and referrals.",
-      "es": "Centro del vecindario donde voluntarios capacitados comparten información legal y referidos."
+      "en": "Trained neighborhood volunteers, not lawyers, share free legal information and referrals by phone, text or email.",
+      "es": "Voluntarios capacitados del vecindario, no abogados, comparten información legal y referidos gratis por teléfono, texto o correo."
+    },
+    "helpsWith": {
+      "en": [
+        "Legal information about housing, benefits and work problems",
+        "Help filling out legal forms",
+        "Referrals to free lawyers"
+      ],
+      "es": [
+        "Información legal sobre vivienda, beneficios y problemas de trabajo",
+        "Ayuda para llenar formularios legales",
+        "Referidos a abogados gratis"
+      ]
+    },
+    "eligibility": {
+      "en": "Residents of ZIP 11212, or people referred by the Brownsville Neighborhood Health Action Center. Phone, text or email only; no walk-ins.",
+      "es": "Residentes del código postal 11212, o personas referidas por el Brownsville Neighborhood Health Action Center. Solo por teléfono, texto o correo; sin visitas."
     },
     "phone": "(929) 201-3404",
-    "address": "259 Bristol St, Brooklyn, NY 11212",
+    "hours": {
+      "en": "Tue–Thu 9:30am–3:30pm, Fri 9:30am–12:30pm. Call or text.",
+      "es": "Mar–jue 9:30am–3:30pm, vie 9:30am–12:30pm. Llame o envíe texto."
+    },
+    "zipCodes": [
+      "11212"
+    ],
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9717" }
+      {
+        "label": "Legal Hand: Brownsville",
+        "url": "https://legalhand.org/brownsville"
+      },
+      {
+        "label": "LawHelpNY: Legal Hand Brownsville",
+        "url": "https://www.lawhelpny.org/organization/legal-hand-call-center-serving-brownsville"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Virtual only (Bristol St is mail only), 11212 only, hours and call/text number confirmed on Legal Hand and LawHelpNY."
+      }
     ]
   },
   {
     "id": "legal-aid-society-brooklyn",
     "name": "Legal Aid Society: Brooklyn Neighborhood Office",
     "kind": "legal_aid",
-    "issueAreas": ["housing", "benefits"],
+    "issueAreas": [
+      "housing"
+    ],
     "summary": {
-      "en": "Free civil legal help for low-income New Yorkers.",
-      "es": "Ayuda legal civil gratis para neoyorquinos de bajos ingresos."
+      "en": "Free civil lawyers for low-income Brooklyn tenants.",
+      "es": "Abogados civiles gratis para inquilinos de Brooklyn de bajos ingresos."
     },
-    "phone": "718-722-3100",
-    "address": "111 Livingston Street, 7th floor, Brooklyn, NY 11201",
+    "helpsWith": {
+      "en": [
+        "Eviction defense and Housing Court cases",
+        "Other housing problems for tenants"
+      ],
+      "es": [
+        "Defensa contra desalojos y casos en la Corte de Vivienda",
+        "Otros problemas de vivienda para inquilinos"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-income Brooklyn residents.",
+      "es": "Residentes de Brooklyn de bajos ingresos."
+    },
+    "phone": "(718) 722-3100",
+    "address": "111 Livingston Street, 7th Floor, Brooklyn, NY 11201",
+    "hours": {
+      "en": "Mon–Fri 9am–5pm",
+      "es": "Lun–vie 9am–5pm"
+    },
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9244" }
+      {
+        "label": "Legal Aid Society: Brooklyn Neighborhood Office",
+        "url": "https://legalaidnyc.org/office/brooklyn-neighborhood-office/"
+      },
+      {
+        "label": "NYC HRA tenant legal services providers",
+        "url": "https://www.nyc.gov/assets/hra/downloads/pdf/services/civiljustice/HRA-OCJ-Tenant-Legal-Services-Providers.pdf"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Address and phone on Legal Aid site; housing on HRA list. Hours from Coalition for the Homeless guide."
+      }
     ],
-    "openQuestions": ["Issue areas assumed; confirm with the office."]
+    "openQuestions": [
+      "Confirm hours by phone."
+    ]
   },
   {
     "id": "legal-aid-society-employment",
     "name": "Legal Aid Society: Employment Law Unit",
     "kind": "legal_aid",
-    "issueAreas": ["debt_jobs"],
+    "issueAreas": [
+      "work"
+    ],
     "summary": {
-      "en": "Free help with problems at work, such as unpaid wages.",
-      "es": "Ayuda gratis con problemas en el trabajo, como salarios no pagados."
+      "en": "Free lawyers for low-wage and unemployed workers anywhere in NYC. Phone only.",
+      "es": "Abogados gratis para trabajadores de bajos salarios y desempleados en todo NYC. Solo por teléfono."
     },
-    "phone": "1-888-663-6880",
-    "address": "199 Water Street, 3rd floor, Manhattan, NY 10038",
+    "helpsWith": {
+      "en": [
+        "Unpaid wages and overtime",
+        "Workplace discrimination",
+        "Unemployment insurance",
+        "Family, medical and sick leave",
+        "Being denied a job because of an arrest or conviction record"
+      ],
+      "es": [
+        "Salarios y horas extra no pagados",
+        "Discriminación en el trabajo",
+        "Seguro de desempleo",
+        "Licencia familiar, médica y por enfermedad",
+        "Que le nieguen un trabajo por antecedentes de arresto o condena"
+      ]
+    },
+    "eligibility": {
+      "en": "Low-wage and unemployed workers in NYC.",
+      "es": "Trabajadores de bajos salarios y desempleados en NYC."
+    },
+    "phone": "(888) 663-6880",
+    "hours": {
+      "en": "Mon–Fri 10am–3pm",
+      "es": "Lun–vie 10am–3pm"
+    },
     "citywide": true,
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://www.lawhelpny.org/find-legal-help?topic=9362" }
+      {
+        "label": "Legal Aid Society: Employment help",
+        "url": "https://legalaidnyc.org/get-help/employment/"
+      },
+      {
+        "label": "LawHelpNY: Legal Aid Society Employment Law Unit",
+        "url": "https://lawhelpny.org/organization/legal-aid-society-employment-law-unit"
+      },
+      {
+        "label": "Documented NY: free legal aid for employment issues",
+        "url": "https://documentedny.com/2025/10/15/unpaid-wages-legal-aid-employment-issues/"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Number and Mon–Fri 10–3 on Legal Aid employment page. Manhattan HQ address removed (phone-only service)."
+      }
     ]
   },
   {
     "id": "access-justice-brooklyn",
     "name": "Access Justice Brooklyn",
     "kind": "legal_aid",
-    "issueAreas": ["debt_jobs"],
+    "issueAreas": [
+      "debt"
+    ],
     "summary": {
-      "en": "Pro bono legal help in Brooklyn.",
-      "es": "Ayuda legal gratuita en Brooklyn."
+      "en": "Free help from staff and volunteer lawyers for low-income Brooklyn residents.",
+      "es": "Ayuda gratis de personal y abogados voluntarios para residentes de Brooklyn de bajos ingresos."
+    },
+    "helpsWith": {
+      "en": [
+        "Consumer debt and debt collection cases",
+        "Bankruptcy",
+        "Foreclosure help for homeowners"
+      ],
+      "es": [
+        "Deudas de consumo y casos de cobro de deudas",
+        "Bancarrota",
+        "Ayuda con ejecuciones hipotecarias para dueños de casa"
+      ]
+    },
+    "eligibility": {
+      "en": "Full-time Brooklyn residents at or below 200% of the federal poverty level. In-person by appointment only.",
+      "es": "Residentes de Brooklyn a tiempo completo con ingresos de hasta el 200% del nivel federal de pobreza. En persona solo con cita."
     },
     "phone": "(718) 624-3894",
-    "address": "44 Court Street, Suite 1206, Brooklyn, NY 11201",
+    "address": "203 Jay Street, Suite 300, Brooklyn, NY 11201",
+    "hours": {
+      "en": "Intake Mon–Thu 10am–4pm, by phone or online form",
+      "es": "Admisión lun–jue 10am–4pm, por teléfono o formulario en línea"
+    },
     "sources": [
-      { "label": "LawHelpNY directory", "url": "https://lhny.probono.net/find-legal-help?topic=9253" }
+      {
+        "label": "Access Justice Brooklyn: new office",
+        "url": "https://accessjusticebrooklyn.org/?p=4"
+      },
+      {
+        "label": "Access Justice Brooklyn: Get help",
+        "url": "https://accessjusticebrooklyn.org/get-help"
+      },
+      {
+        "label": "LawHelpNY: Access Justice Brooklyn",
+        "url": "https://www.lawhelpny.org/es/organization/access-justice-brooklyn"
+      }
     ],
     "verifications": [
-      { "date": "2026-12-03", "method": "directory_import", "by": "seed" }
-    ],
-    "openQuestions": ["Two LawHelpNY pages give different addresses (44 Court St Suite 1206 vs 203 Jay St Suite 300). Must confirm before going live."]
+      {
+        "date": "2026-12-03",
+        "method": "directory_import",
+        "by": "seed"
+      },
+      {
+        "date": "2026-12-03",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Moved to 203 Jay St Suite 300 (their own site). Phone, intake hours and eligibility confirmed."
+      }
+    ]
   }
 ]

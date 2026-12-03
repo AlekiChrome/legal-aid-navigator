@@ -14,7 +14,8 @@ export type SearchOptions = {
 };
 
 const FRESH_RANK: Record<Freshness, number> = { fresh: 0, aging: 1, unverified: 2, paused: 3 };
-const KIND_RANK: Record<Listing["kind"], number> = { intake_line: 0, legal_aid: 1, info_center: 2, city_service: 3 };
+// Free lawyers first, then official hotlines, then information-only centers.
+const KIND_RANK: Record<Listing["kind"], number> = { legal_aid: 0, hotline: 1, info_center: 2 };
 
 export function search(listings: Listing[], opts: SearchOptions): Listing[] {
   const now = opts.now ?? new Date();
@@ -23,10 +24,13 @@ export function search(listings: Listing[], opts: SearchOptions): Listing[] {
   return listings
     .filter((l) => l.issueAreas.includes(opts.issue))
     .filter((l) => isShowable(l, { now, showUnverified: opts.showUnverified }))
-    .filter((l) => !zipKnown || l.citywide || l.zipCodes.length === 0 || l.zipCodes.includes(opts.zip!))
+    // A place limited to certain ZIP codes is shown only to people who gave one of them.
+    .filter((l) => l.zipCodes.length === 0 || (zipKnown && l.zipCodes.includes(opts.zip!)))
     .sort(
       (a, b) =>
         FRESH_RANK[freshness(a, now)] - FRESH_RANK[freshness(b, now)] ||
+        // A listing's issueAreas are in order of focus, so places whose main work is this problem come first.
+        a.issueAreas.indexOf(opts.issue) - b.issueAreas.indexOf(opts.issue) ||
         KIND_RANK[a.kind] - KIND_RANK[b.kind] ||
         a.name.localeCompare(b.name),
     );

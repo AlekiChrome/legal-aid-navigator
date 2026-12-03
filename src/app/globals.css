@@ -104,7 +104,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
 .tile-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--sunk); color: var(--ink); flex: none; }
 .tile[data-tone="housing"] .tile-icon { background: #dff0e8; color: #1f5c4a; }
 .tile[data-tone="benefits"] .tile-icon { background: #e4ebfb; color: #2c4fa3; }
-.tile[data-tone="debt_jobs"] .tile-icon { background: #fbeedb; color: #8a5a00; }
+.tile[data-tone="work"] .tile-icon { background: #fbeedb; color: #8a5a00; }
+.tile[data-tone="debt"] .tile-icon { background: #e6f2f4; color: #1d5a66; }
 .tile[data-tone="immigration"] .tile-icon { background: #f1e4f4; color: #7a3a8c; }
 .tile[data-tone="danger"] .tile-icon { background: var(--danger-bg); color: var(--danger); }
 .tile[data-tone="warn"] .tile-icon { background: var(--warn-bg); color: var(--warn-ink); }
@@ -179,3 +180,16 @@ select { width: 100%; font: 17px var(--body); color: var(--ink); background: var
   .site-nav a { padding: 10px 8px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Listing details: kind label, what they help with, who can get help */
+.kind { display: inline-block; font: 700 12.5px var(--head); letter-spacing: 0.01em; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; align-self: flex-start; }
+.kind[data-kind="legal_aid"] { background: var(--brand-tint); color: var(--brand-strong); }
+.kind[data-kind="hotline"] { background: #e4ebfb; color: #2c4fa3; }
+.kind[data-kind="info_center"] { background: var(--sunk); color: #4a443c; }
+.detail-title { font: 700 14px var(--head); color: var(--soft); margin: 12px 0 4px; }
+.helps { margin: 0; padding-left: 20px; }
+.helps li { margin: 2px 0; }
+.who { margin: 0; font-size: 15.5px; }
+.cat-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.cat-filter a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--ink); text-decoration: none; font: 600 15px var(--head); }
+.cat-filter a[aria-current="page"] { background: var(--brand); color: #fff; }

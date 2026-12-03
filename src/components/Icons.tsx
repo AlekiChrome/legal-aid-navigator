@@ -52,3 +52,6 @@ export const ExternalIcon = ({ size = 14 }: P) => (
 export const XIcon = ({ size = 14 }: P) => (
   <svg {...base(size)} strokeWidth={2.5}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+export const BriefcaseIcon = ({ size = 24 }: P) => (
+  <svg {...base(size)}><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18" /></svg>
+);

@@ -62,6 +62,11 @@ type Ui = {
   loading: string;
   error: string;
   reportProblem: string;
+  helpsWithTitle: string;
+  whoTitle: string;
+  languagesLabel: string;
+  kinds: Record<"legal_aid" | "hotline" | "info_center", string>;
+  allCategories: string;
 };
 
 const en: Ui = {
@@ -100,14 +105,15 @@ const en: Ui = {
   issues: {
     housing: { label: "Housing", hint: "Eviction, repairs, landlord" },
     benefits: { label: "Benefits", hint: "SNAP, cash help, Medicaid" },
-    debt_jobs: { label: "Money or job", hint: "Debt, unpaid wages" },
+    work: { label: "Work & jobs", hint: "Unpaid wages, firing, workplace rights" },
+    debt: { label: "Money & debt", hint: "Debt collectors, bankruptcy" },
     immigration: { label: "Immigration", hint: "Nonprofit help only" },
     other: { label: "Something else", hint: "Describe it in your own words" },
   },
   describeLabel: "Tell us in a few words",
   describePlaceholder: "For example: my landlord won't fix the heat",
   outOfScopeTitle: "This guide can't help with that yet",
-  outOfScopeBody: "It covers housing, benefits, money or job problems, and immigration referrals in Brooklyn. For other help, call 311 or search the free directory at LawHelpNY.",
+  outOfScopeBody: "It covers housing, benefits, work, money and debt problems, and immigration help in Brooklyn. For other help, call 311 or search the free directory at LawHelpNY.",
   zipTitle: "What's your ZIP code?",
   zipLabel: "Brooklyn ZIP code",
   zipHint: "We use it to show places near you. It isn't saved.",
@@ -131,6 +137,11 @@ const en: Ui = {
   loading: "Finding places…",
   error: "Something went wrong. Please try again, or call 311.",
   reportProblem: "Report a problem",
+  helpsWithTitle: "What they help with",
+  whoTitle: "Who can get help",
+  languagesLabel: "Languages",
+  kinds: { legal_aid: "Free lawyers", hotline: "City hotline", info_center: "Legal information, not lawyers" },
+  allCategories: "All",
 };
 
 const es: Ui = {
@@ -169,14 +180,15 @@ const es: Ui = {
   issues: {
     housing: { label: "Vivienda", hint: "Desalojo, reparaciones, casero" },
     benefits: { label: "Beneficios", hint: "SNAP, asistencia, Medicaid" },
-    debt_jobs: { label: "Dinero o trabajo", hint: "Deudas, salarios no pagados" },
+    work: { label: "Trabajo y empleo", hint: "Salarios no pagados, despidos, derechos" },
+    debt: { label: "Dinero y deudas", hint: "Cobradores, bancarrota" },
     immigration: { label: "Inmigración", hint: "Solo organizaciones sin fines de lucro" },
     other: { label: "Otra cosa", hint: "Descríbalo en sus palabras" },
   },
   describeLabel: "Cuéntenos en pocas palabras",
   describePlaceholder: "Por ejemplo: mi casero no arregla la calefacción",
   outOfScopeTitle: "Esta guía todavía no cubre eso",
-  outOfScopeBody: "Cubre vivienda, beneficios, problemas de dinero o trabajo, y referidos de inmigración en Brooklyn. Para otra ayuda, llame al 311 o busque en LawHelpNY.",
+  outOfScopeBody: "Cubre vivienda, beneficios, trabajo, dinero y deudas, y ayuda de inmigración en Brooklyn. Para otra ayuda, llame al 311 o busque en LawHelpNY.",
   zipTitle: "¿Cuál es su código postal?",
   zipLabel: "Código postal de Brooklyn",
   zipHint: "Lo usamos para mostrar lugares cerca. No se guarda.",
@@ -200,6 +212,11 @@ const es: Ui = {
   loading: "Buscando lugares…",
   error: "Algo salió mal. Intente de nuevo, o llame al 311.",
   reportProblem: "Reportar un problema",
+  helpsWithTitle: "Con qué ayudan",
+  whoTitle: "Quién puede recibir ayuda",
+  languagesLabel: "Idiomas",
+  kinds: { legal_aid: "Abogados gratis", hotline: "Línea de la ciudad", info_center: "Información legal, no abogados" },
+  allCategories: "Todos",
 };
 
 export const UI: Record<Lang, Ui> = { en, es };

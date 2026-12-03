@@ -4,13 +4,21 @@ import { classifyIssue } from "@/lib/conversation/classify";
 describe("classifyIssue", () => {
   it.each([
     ["1", "housing"],
-    ["5", "other"],
+    ["3", "work"],
+    ["4", "debt"],
+    ["5", "immigration"],
+    ["6", "other"],
     ["my landlord is trying to evict me", "housing"],
     ["no tengo calefacción en mi apartamento", "housing"],
     ["me quieren desalojar", "housing"],
     ["tengo miedo de que me deporten", "immigration"],
     ["they cut off my SNAP", "benefits"],
-    ["my boss owes me unpaid wages", "debt_jobs"],
+    ["my boss owes me unpaid wages", "work"],
+    ["I got fired from my job", "work"],
+    ["a debt collector keeps calling me", "debt"],
+    ["me despidieron del trabajo", "work"],
+    ["tengo una deuda con un cobrador", "debt"],
+    ["I need a work permit", "immigration"],
     ["I need help with my green card", "immigration"],
   ])("%s -> %s", (input, expected) => {
     expect(classifyIssue(input)).toBe(expected);

@@ -9,6 +9,7 @@ export function listing(overrides: Partial<Listing> = {}): Listing {
     kind: "legal_aid",
     issueAreas: ["housing"],
     summary: { en: "Helps tenants.", es: "Ayuda a inquilinos." },
+    helpsWith: { en: ["Eviction cases"], es: ["Casos de desalojo"] },
     phone: "(555) 010-0000",
     languages: [],
     zipCodes: [],

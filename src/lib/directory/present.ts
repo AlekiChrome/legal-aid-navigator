@@ -1,12 +1,16 @@
 import { freshness, lastCheck, lastHumanVerification, type Freshness } from "./freshness";
-import type { IssueArea, Listing } from "./types";
+import type { IssueArea, Listing, ListingKind } from "./types";
 import type { Lang } from "../i18n/messages";
 
 /** What the website needs to draw a listing card. Safe to send to the browser. */
 export type PublicListing = {
   id: string;
   name: string;
+  kind: ListingKind;
   summary: string;
+  helpsWith: string[];
+  eligibility?: string;
+  languages: string[];
   phone: string;
   telHref: string;
   address?: string;
@@ -26,14 +30,18 @@ export function toPublic(listing: Listing, lang: Lang, now = new Date()): Public
   return {
     id: listing.id,
     name: listing.name,
-    summary: listing.summary[lang] ?? listing.summary.en,
+    kind: listing.kind,
+    summary: listing.summary[lang],
+    helpsWith: listing.helpsWith[lang],
+    eligibility: listing.eligibility?.[lang],
+    languages: listing.languages,
     phone: listing.phone,
     telHref: `tel:${listing.phone.replace(/[^\d+]/g, "")}`,
     address: listing.address,
     mapsHref: listing.address
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address)}`
       : undefined,
-    hours: listing.hours,
+    hours: listing.hours?.[lang],
     issueAreas: listing.issueAreas,
     status: status === "paused" ? "unverified" : status,
     checkedOn: check?.date,

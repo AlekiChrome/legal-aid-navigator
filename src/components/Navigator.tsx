@@ -8,7 +8,7 @@ import { isBrooklynZip } from "@/lib/directory/zips";
 import type { Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import {
-  AlertIcon, ArrowLeftIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
+  AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
 } from "./Icons";
 import { ListingCard } from "./ListingCard";
 
@@ -22,7 +22,8 @@ const RTC_PHONE = "(718) 557-1379";
 const ISSUE_ICONS: Record<IssueArea | "other", ReactNode> = {
   housing: <HomeIcon />,
   benefits: <ReceiptIcon />,
-  debt_jobs: <WalletIcon />,
+  work: <BriefcaseIcon />,
+  debt: <WalletIcon />,
   immigration: <GlobeIcon />,
   other: <ChatIcon />,
 };
@@ -220,10 +221,10 @@ export function Navigator() {
         <>
           <h1 className="question" ref={headingRef} tabIndex={-1}>{t.issueTitle}</h1>
           <div className="tiles">
-            {(["housing", "benefits", "debt_jobs", "immigration"] as const).map((a) => (
+            {(["housing", "benefits", "work", "debt", "immigration"] as const).map((a) => (
               <Tile key={a} tone={a} icon={ISSUE_ICONS[a]} label={t.issues[a].label} hint={t.issues[a].hint} selected={issue === a} onClick={() => chooseIssue(a)} />
             ))}
-            <Tile wide icon={ISSUE_ICONS.other} label={t.issues.other.label} hint={t.issues.other.hint} selected={describing} onClick={() => chooseIssue("other")} />
+            <Tile icon={ISSUE_ICONS.other} label={t.issues.other.label} hint={t.issues.other.hint} selected={describing} onClick={() => chooseIssue("other")} />
           </div>
           {describing && (
             <form className="describe" onSubmit={(e) => { e.preventDefault(); submitDescription(); }}>

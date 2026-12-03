@@ -18,23 +18,28 @@ const KEYWORDS: Record<IssueArea, string[]> = {
     "ssi", "disability benefits", "public assistance",
     "beneficios", "cupones", "estampillas", "asistencia", "audiencia",
   ],
-  debt_jobs: [
-    "debt", "collector", "unpaid", "collection", "credit", "wage", "wages", "paid", "paycheck", "boss", "fired",
-    "job", "work", "overtime", "garnish",
-    "deuda", "cobrador", "salario", "sueldo", "pago", "jefe", "despido", "trabajo",
+  work: [
+    "wage", "wages", "unpaid", "paycheck", "boss", "fired", "job", "work", "overtime", "employer",
+    "discrimination", "sick leave", "unemployment", "laid off",
+    "salario", "sueldo", "jefe", "despido", "despidieron", "trabajo", "empleo", "horas extra", "desempleo",
+  ],
+  debt: [
+    "debt", "collector", "collection", "credit", "garnish", "bankrupt", "foreclos", "loan", "sued for",
+    "deuda", "cobrador", "crédito", "credito", "bancarrota", "embargo", "préstamo", "prestamo",
   ],
   immigration: [
-    "immigration", "green card", "visa", "asylum", "deport", "ice", "citizenship", "daca", "tps", "work permit",
-    "inmigración", "inmigracion", "asilo", "ciudadanía", "ciudadania", "permiso de trabajo",
+    "immigration", "green card", "visa", "asylum", "deport", "ice", "citizenship", "daca", "tps", "work permit", "permit",
+    "inmigración", "inmigracion", "asilo", "ciudadanía", "ciudadania", "permiso de trabajo", "permiso",
   ],
 };
 
 const MENU_NUMBERS: Record<string, IssueArea | "other"> = {
   "1": "housing",
   "2": "benefits",
-  "3": "debt_jobs",
-  "4": "immigration",
-  "5": "other",
+  "3": "work",
+  "4": "debt",
+  "5": "immigration",
+  "6": "other",
 };
 
 export function classifyIssue(input: string): IssueArea | "other" | undefined {
