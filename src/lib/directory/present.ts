@@ -1,0 +1,43 @@
+import { freshness, lastCheck, lastHumanVerification, type Freshness } from "./freshness";
+import type { IssueArea, Listing } from "./types";
+import type { Lang } from "../i18n/messages";
+
+/** What the website needs to draw a listing card. Safe to send to the browser. */
+export type PublicListing = {
+  id: string;
+  name: string;
+  summary: string;
+  phone: string;
+  telHref: string;
+  address?: string;
+  mapsHref?: string;
+  hours?: string;
+  issueAreas: IssueArea[];
+  status: Exclude<Freshness, "paused">;
+  checkedOn?: string;
+  checkedByPhone: boolean;
+  sources: { label: string; url: string; host: string }[];
+};
+
+export function toPublic(listing: Listing, lang: Lang, now = new Date()): PublicListing {
+  const human = lastHumanVerification(listing);
+  const check = human ?? lastCheck(listing);
+  const status = freshness(listing, now);
+  return {
+    id: listing.id,
+    name: listing.name,
+    summary: listing.summary[lang] ?? listing.summary.en,
+    phone: listing.phone,
+    telHref: `tel:${listing.phone.replace(/[^\d+]/g, "")}`,
+    address: listing.address,
+    mapsHref: listing.address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address)}`
+      : undefined,
+    hours: listing.hours,
+    issueAreas: listing.issueAreas,
+    status: status === "paused" ? "unverified" : status,
+    checkedOn: check?.date,
+    checkedByPhone: Boolean(human),
+    sources: listing.sources.map((s) => ({ ...s, host: new URL(s.url).hostname.replace(/^www\./, "") })),
+  };
+}

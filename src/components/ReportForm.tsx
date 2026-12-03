@@ -39,7 +39,7 @@ export function ReportForm({ listingId }: { listingId: string }) {
   }
 
   return (
-    <form className="card" onSubmit={onSubmit}>
+    <form className="form-card" onSubmit={onSubmit}>
       <label htmlFor="reporterType">Who are you?</label>
       <select id="reporterType" name="reporterType" defaultValue="resident">
         <option value="organization">Staff at this organization</option>
@@ -65,14 +65,14 @@ export function ReportForm({ listingId }: { listingId: string }) {
 
       <label htmlFor="contact">How can we reach you? (optional)</label>
       <input id="contact" name="contact" maxLength={200} placeholder="Email or work phone, only if you want a reply" />
-      <p className="meta">Please don&apos;t include details about anyone&apos;s legal case.</p>
+      <p className="small">Please don&apos;t include details about anyone&apos;s legal case.</p>
 
       {status === "error" && (
-        <p className="notice" role="alert">
+        <p className="field-error" role="alert">
           {error}
         </p>
       )}
-      <button type="submit" disabled={status === "sending"} style={{ marginTop: 12 }}>
+      <button type="submit" className="btn primary big" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send report"}
       </button>
     </form>

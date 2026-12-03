@@ -1,9 +1,11 @@
 export default function LimitationsPage() {
   return (
     <>
-      <h1>What this can&apos;t do</h1>
-      <p className="lede">We publish these limits so you can decide how much to rely on this guide.</p>
-      <ul className="card">
+      <div className="page-intro">
+        <h1 className="page-title">What this can&apos;t do</h1>
+        <p className="lede">We publish these limits so you can decide how much to rely on this guide.</p>
+      </div>
+      <ul className="limits">
         <li>It is not a lawyer and can&apos;t tell you what to do in your case.</li>
         <li>It covers Brooklyn only, and only housing, public benefits, money or job problems, and immigration referrals.</li>
         <li>Listings can be wrong between checks. Always look at the &quot;last checked&quot; date.</li>
