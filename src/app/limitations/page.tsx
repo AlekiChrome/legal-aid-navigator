@@ -1,0 +1,18 @@
+export default function LimitationsPage() {
+  return (
+    <>
+      <h1>What this can&apos;t do</h1>
+      <p className="lede">We publish these limits so you can decide how much to rely on this guide.</p>
+      <ul className="card">
+        <li>It is not a lawyer and can&apos;t tell you what to do in your case.</li>
+        <li>It covers Brooklyn only, and only housing, public benefits, money or job problems, and immigration referrals.</li>
+        <li>Listings can be wrong between checks. Always look at the &quot;last checked&quot; date.</li>
+        <li>Free legal aid has limited space. A referral is not a promise that an organization can take your case.</li>
+        <li>Organizations set their own income and eligibility rules. We show what they told us.</li>
+        <li>Text messages and WhatsApp aren&apos;t fully private. Your phone company and the messaging services can see them.</li>
+        <li>Translations are reviewed by community members and may be imperfect. Tell us if something reads wrong.</li>
+        <li>It doesn&apos;t work without a phone or internet. Partner offices and libraries remain the offline path.</li>
+      </ul>
+    </>
+  );
+}
