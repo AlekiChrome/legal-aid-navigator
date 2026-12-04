@@ -1,42 +1,80 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
+import { pickVoice, speechChunks } from "@/lib/i18n/voices";
+
+const PAUSE_MS = 250;
 
 /**
  * Reads text out loud with the phone or computer's own voice (no audio is
- * sent anywhere). Hidden on browsers that can't speak.
+ * sent anywhere). Picks the clearest, most natural voice the device has for
+ * the page language, and pauses briefly between sentences. Hidden on
+ * browsers that can't speak.
  */
 export function ReadAloud({ text, lang }: { text: string; lang: Lang }) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  const runRef = useRef(0); // bumps on every start/stop so old sentences stop queuing
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const t = UI[lang];
 
   useEffect(() => {
-    setSupported(typeof window !== "undefined" && "speechSynthesis" in window);
-    return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    setSupported(true);
+    const synth = window.speechSynthesis;
+    // Many browsers load their voice list a moment after the page does.
+    const choose = () => {
+      voiceRef.current = pickVoice(synth.getVoices(), lang);
     };
-  }, []);
+    choose();
+    synth.addEventListener("voiceschanged", choose);
+    return () => {
+      synth.removeEventListener("voiceschanged", choose);
+      runRef.current++;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      synth.cancel();
+    };
+  }, [lang]);
 
   if (!supported) return null;
 
+  function stop() {
+    runRef.current++;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    window.speechSynthesis.cancel();
+    setSpeaking(false);
+  }
+
   function toggle() {
+    if (speaking) return stop();
     const synth = window.speechSynthesis;
-    if (speaking) {
-      synth.cancel();
-      setSpeaking(false);
-      return;
-    }
     synth.cancel(); // stop any other card that's reading
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === "es" ? "es-US" : "en-US";
-    u.rate = 0.95;
-    u.onend = () => setSpeaking(false);
-    u.onerror = () => setSpeaking(false);
-    synth.speak(u);
+    const run = ++runRef.current;
+    const chunks = speechChunks(text, lang);
+    const voice = voiceRef.current ?? pickVoice(synth.getVoices(), lang);
+
+    const say = (i: number) => {
+      if (run !== runRef.current) return;
+      if (i >= chunks.length) return setSpeaking(false);
+      const u = new SpeechSynthesisUtterance(chunks[i]);
+      u.lang = voice?.lang ?? (lang === "es" ? "es-US" : "en-US");
+      if (voice) u.voice = voice;
+      u.rate = 0.92;
+      u.pitch = 1;
+      u.onend = () => {
+        timerRef.current = setTimeout(() => say(i + 1), PAUSE_MS);
+      };
+      u.onerror = () => {
+        if (run === runRef.current) setSpeaking(false);
+      };
+      synth.speak(u);
+    };
+
     setSpeaking(true);
+    say(0);
   }
 
   return (
