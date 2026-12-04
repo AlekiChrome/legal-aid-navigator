@@ -4,6 +4,7 @@ import { ALL_LISTINGS, search } from "../directory/repository";
 import type { IssueArea, Listing } from "../directory/types";
 import { isBrooklynZip, normalizeZip } from "../directory/zips";
 import { MESSAGES, type Lang } from "../i18n/messages";
+import { PREPARE } from "../i18n/prepare";
 
 /**
  * A rules-based conversation. Given the current state and one incoming
@@ -42,6 +43,7 @@ const KEYWORDS = {
   live: ["live", "vivo", "human", "humano", "person", "persona"],
   emergency: ["emergency", "emergencia", "911"],
   skip: ["skip", "saltar", "omitir"],
+  ready: ["ready", "listo", "lista"],
 };
 
 const SPANISH_STARTERS = new Set(["hola", "ayuda", "inicio", "menú"]);
@@ -71,6 +73,10 @@ export function respond(state: State, input: string, opts: EngineOptions = {}): 
   }
   if (is(text, KEYWORDS.live) && state.lang) {
     return { replies: [m.live], state };
+  }
+  if (is(text, KEYWORDS.ready) && state.lang && state.issue) {
+    const prep = PREPARE[state.issue];
+    return { replies: [[m.readyIntro, ...prep.items[lang].map((i) => `- ${i}`), m.readyNote].join("\n")], state };
   }
   if (is(text, KEYWORDS.call) && state.lang) {
     return { replies: [callReply(state, lang, opts)], state };

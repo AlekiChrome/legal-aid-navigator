@@ -67,6 +67,16 @@ type Ui = {
   languagesLabel: string;
   kinds: Record<"legal_aid" | "hotline" | "info_center", string>;
   allCategories: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  searchGo: string;
+  searchNoMatch: string;
+  prepTitle: string;
+  prepNote: string;
+  prepSources: string;
+  readAloud: string;
+  stopReading: string;
+  hoursNote: string;
 };
 
 const en: Ui = {
@@ -142,6 +152,16 @@ const en: Ui = {
   languagesLabel: "Languages",
   kinds: { legal_aid: "Free lawyers", hotline: "City hotline", info_center: "Legal information, not lawyers" },
   allCategories: "All",
+  searchLabel: "Or tell us what's going on",
+  searchPlaceholder: "For example: my landlord changed the locks",
+  searchGo: "Find help",
+  searchNoMatch: "We couldn't tell which kind of help you need. Please pick one below.",
+  prepTitle: "What to have ready when you call",
+  prepNote: "General information, not legal advice. Bring what you have; it's OK if you don't have everything.",
+  prepSources: "From",
+  readAloud: "Read aloud",
+  stopReading: "Stop reading",
+  hoursNote: "Based on regular hours. Holidays may differ.",
 };
 
 const es: Ui = {
@@ -217,6 +237,16 @@ const es: Ui = {
   languagesLabel: "Idiomas",
   kinds: { legal_aid: "Abogados gratis", hotline: "Línea de la ciudad", info_center: "Información legal, no abogados" },
   allCategories: "Todos",
+  searchLabel: "O cuéntenos qué está pasando",
+  searchPlaceholder: "Por ejemplo: mi casero cambió la cerradura",
+  searchGo: "Buscar ayuda",
+  searchNoMatch: "No pudimos saber qué tipo de ayuda necesita. Elija una abajo.",
+  prepTitle: "Qué tener listo cuando llame",
+  prepNote: "Información general, no consejo legal. Traiga lo que tenga; está bien si no tiene todo.",
+  prepSources: "Fuente",
+  readAloud: "Leer en voz alta",
+  stopReading: "Dejar de leer",
+  hoursNote: "Según el horario regular. Los días feriados pueden ser diferentes.",
 };
 
 export const UI: Record<Lang, Ui> = { en, es };

@@ -9,6 +9,8 @@ export default function LimitationsPage() {
         <li>It is not a lawyer and can&apos;t tell you what to do in your case.</li>
         <li>It covers Brooklyn only, and only housing, public benefits, money or job problems, and immigration referrals.</li>
         <li>Listings can be wrong between checks. Always look at the &quot;last checked&quot; date.</li>
+        <li>&quot;Open now&quot; is based on each place&apos;s regular hours. Holidays and closures may differ.</li>
+        <li>&quot;What to have ready&quot; is general information from official sources, not advice about your case.</li>
         <li>Free legal aid has limited space. A referral is not a promise that an organization can take your case.</li>
         <li>Organizations set their own income and eligibility rules. We show what they told us.</li>
         <li>Text messages and WhatsApp aren&apos;t fully private. Your phone company and the messaging services can see them.</li>

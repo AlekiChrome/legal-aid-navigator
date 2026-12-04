@@ -1,4 +1,5 @@
 import { freshness, lastCheck, lastHumanVerification, type Freshness } from "./freshness";
+import { describeOpenStatus, openStatus } from "./openNow";
 import type { IssueArea, Listing, ListingKind } from "./types";
 import type { Lang } from "../i18n/messages";
 
@@ -16,6 +17,8 @@ export type PublicListing = {
   address?: string;
   mapsHref?: string;
   hours?: string;
+  /** e.g. "Open now · closes 5pm" or "Closed · opens Monday at 9am" */
+  openNow?: { open: boolean; label: string };
   issueAreas: IssueArea[];
   status: Exclude<Freshness, "paused">;
   checkedOn?: string;
@@ -34,7 +37,7 @@ export function toPublic(listing: Listing, lang: Lang, now = new Date()): Public
     summary: listing.summary[lang],
     helpsWith: listing.helpsWith[lang],
     eligibility: listing.eligibility?.[lang],
-    languages: listing.languages,
+    languages: listing.languages.map((l) => (lang === "es" && l === "Any language" ? "Cualquier idioma" : l)),
     phone: listing.phone,
     telHref: `tel:${listing.phone.replace(/[^\d+]/g, "")}`,
     address: listing.address,
@@ -42,6 +45,10 @@ export function toPublic(listing: Listing, lang: Lang, now = new Date()): Public
       ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address)}`
       : undefined,
     hours: listing.hours?.[lang],
+    openNow: (() => {
+      const s = openStatus(listing.schedule, now);
+      return s ? { open: s.state === "open", label: describeOpenStatus(s, lang) } : undefined;
+    })(),
     issueAreas: listing.issueAreas,
     status: status === "paused" ? "unverified" : status,
     checkedOn: check?.date,

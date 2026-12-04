@@ -31,6 +31,19 @@
       "en": "Mon–Fri 9am–5pm",
       "es": "Lun–vie 9am–5pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
     "citywide": true,
     "sources": [
       {
@@ -89,6 +102,19 @@
       "en": "Mon–Fri 9am–5pm",
       "es": "Lun–vie 9am–5pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
     "sources": [
       {
         "label": "NYC HRA tenant legal services providers",
@@ -161,6 +187,19 @@
       "en": "Hotline Mon–Fri 9:30am–4pm",
       "es": "Línea lun–vie 9:30am–4pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "09:30",
+        "close": "16:00"
+      }
+    ],
     "languages": [
       "Any language"
     ],
@@ -290,6 +329,19 @@
       "en": "Mon–Fri 10am–5pm",
       "es": "Lun–vie 10am–5pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "10:00",
+        "close": "17:00"
+      }
+    ],
     "sources": [
       {
         "label": "NYC MOIA: Brooklyn immigration legal services flyer (Jan 2026)",
@@ -400,20 +452,33 @@
     "helpsWith": {
       "en": [
         "Answers to immigration policy questions",
-        "Finding free, safe, city-funded immigration lawyers",
+        "Finding free, safe, city-funded immigration lawyers near you",
         "Help in your language"
       ],
       "es": [
         "Respuestas a preguntas sobre políticas de inmigración",
-        "Encontrar abogados de inmigración gratis, seguros y financiados por la ciudad",
+        "Encontrar abogados de inmigración gratis, seguros y financiados por la ciudad cerca de usted",
         "Ayuda en su idioma"
       ]
     },
     "eligibility": {
-      "en": "All New Yorkers. Immigration status doesn't matter.",
-      "es": "Todos los neoyorquinos. El estatus migratorio no importa."
+      "en": "All New Yorkers. Immigration status doesn't matter. The hotline connects you to help but doesn't make appointments itself.",
+      "es": "Todos los neoyorquinos. El estatus migratorio no importa. La línea le conecta con ayuda pero no hace citas."
     },
     "phone": "(800) 354-0365",
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "09:00",
+        "close": "18:00"
+      }
+    ],
     "languages": [
       "Any language"
     ],
@@ -422,6 +487,10 @@
       {
         "label": "NYC MOIA: Immigration Legal Support Centers",
         "url": "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-centers.page"
+      },
+      {
+        "label": "NYC MOIA: Immigration Legal Support Hotline",
+        "url": "https://www.nyc.gov/site/immigrants/legal-resources/moia-immigration-legal-support-hotline.page"
       }
     ],
     "verifications": [
@@ -430,11 +499,19 @@
         "method": "official_page",
         "by": "CAV",
         "note": "Number and 311 option confirmed on NYC MOIA page (last updated 12/23/2025)."
+      },
+      {
+        "date": "2026-12-04",
+        "method": "official_page",
+        "by": "CAV",
+        "note": "Hours Mon–Fri 9am–6pm and 'does not schedule appointments' confirmed on MOIA hotline page."
       }
     ],
-    "openQuestions": [
-      "Hours not listed on the MOIA page; confirm by phone."
-    ]
+    "openQuestions": [],
+    "hours": {
+      "en": "Mon–Fri 9am–6pm",
+      "es": "Lun–vie 9am–6pm"
+    }
   },
   {
     "id": "legal-hand-brownsville",
@@ -470,6 +547,24 @@
       "en": "Tue–Thu 9:30am–3:30pm, Fri 9:30am–12:30pm. Call or text.",
       "es": "Mar–jue 9:30am–3:30pm, vie 9:30am–12:30pm. Llame o envíe texto."
     },
+    "schedule": [
+      {
+        "days": [
+          2,
+          3,
+          4
+        ],
+        "open": "09:30",
+        "close": "15:30"
+      },
+      {
+        "days": [
+          5
+        ],
+        "open": "09:30",
+        "close": "12:30"
+      }
+    ],
     "zipCodes": [
       "11212"
     ],
@@ -528,6 +623,19 @@
       "en": "Mon–Fri 9am–5pm",
       "es": "Lun–vie 9am–5pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
     "sources": [
       {
         "label": "Legal Aid Society: Brooklyn Neighborhood Office",
@@ -591,6 +699,19 @@
       "en": "Mon–Fri 10am–3pm",
       "es": "Lun–vie 10am–3pm"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "open": "10:00",
+        "close": "15:00"
+      }
+    ],
     "citywide": true,
     "sources": [
       {
@@ -653,6 +774,18 @@
       "en": "Intake Mon–Thu 10am–4pm, by phone or online form",
       "es": "Admisión lun–jue 10am–4pm, por teléfono o formulario en línea"
     },
+    "schedule": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ],
     "sources": [
       {
         "label": "Access Justice Brooklyn: new office",

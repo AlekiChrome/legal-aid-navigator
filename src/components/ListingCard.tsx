@@ -2,6 +2,8 @@ import type { PublicListing } from "@/lib/directory/present";
 import { formatDate, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { CheckIcon, ExternalIcon, PhoneIcon, PinIcon } from "./Icons";
+import { speakablePhone } from "@/lib/i18n/speech";
+import { ReadAloud } from "./ReadAloud";
 
 type Props = { listing: PublicListing; lang: Lang; reportHref?: string; headingLevel?: "h2" | "h3" };
 
@@ -10,10 +12,25 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" 
   const t = UI[lang];
   const Heading = headingLevel;
   const date = l.checkedOn ? formatDate(l.checkedOn, lang) : undefined;
+  const spoken = [
+    l.name,
+    t.kinds[l.kind],
+    l.summary,
+    `${t.helpsWithTitle}: ${l.helpsWith.join(". ")}`,
+    l.eligibility && `${t.whoTitle}: ${l.eligibility}`,
+    l.openNow?.label,
+    l.hours && `${t.hours}: ${l.hours}`,
+    `${t.callNow}: ${speakablePhone(l.phone)}`,
+  ]
+    .filter(Boolean)
+    .join(". ");
 
   return (
     <article className="listing" id={l.id} aria-labelledby={`name-${l.id}`}>
-      <span className="kind" data-kind={l.kind}>{t.kinds[l.kind]}</span>
+      <div className="card-top">
+        <span className="kind" data-kind={l.kind}>{t.kinds[l.kind]}</span>
+        <ReadAloud text={spoken} lang={lang} />
+      </div>
       <Heading className="listing-name" id={`name-${l.id}`}>
         {l.name}
       </Heading>
@@ -40,6 +57,11 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" 
       )}
 
       <ul className="chips" aria-label="Trust details">
+        {l.openNow && (
+          <li className={`chip ${l.openNow.open ? "open" : "closed"}`} title={t.hoursNote}>
+            {l.openNow.label}
+          </li>
+        )}
         {date && l.status === "fresh" && (
           <li className="chip ok">
             <CheckIcon /> {t.phoneChecked(date)}

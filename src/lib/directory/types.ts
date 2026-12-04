@@ -41,6 +41,10 @@ export const ListingSchema = z
     /** Only for places people can visit. Leave out for phone-only or virtual services. */
     address: z.string().optional(),
     hours: Localized.optional(),
+    /** Regular hours in a form the app can read, for "Open now". days: 0 = Sunday … 6 = Saturday; times "HH:MM" New York time. */
+    schedule: z
+      .array(z.object({ days: z.array(z.number().int().min(0).max(6)).min(1), open: z.string().regex(/^\d{2}:\d{2}$/), close: z.string().regex(/^\d{2}:\d{2}$/) }))
+      .optional(),
     languages: z.array(z.string()).default([]),
     /** Set only when a place serves specific ZIP codes; it is then hidden from everyone else. */
     zipCodes: z.array(z.string().regex(/^\d{5}$/)).default([]),

@@ -108,3 +108,17 @@ describe("conversation engine", () => {
     expect(last).toContain("unsubscribed");
   });
 });
+
+describe("READY keyword", () => {
+  it("texts what to have ready for the chosen problem", () => {
+    const { state } = run(["menu", "1", "3", "4", "skip"]);
+    const reply = respond(state, "ready", opts).replies[0];
+    expect(reply).toContain("What to have ready when you call");
+    expect(reply).toContain("summons and complaint");
+  });
+
+  it("works in Spanish with LISTO", () => {
+    const { state } = run(["hola", "3", "1", "skip"]);
+    expect(respond(state, "listo", opts).replies[0]).toContain("Qué tener listo");
+  });
+});

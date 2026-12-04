@@ -11,6 +11,7 @@ import {
   AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
 } from "./Icons";
 import { ListingCard } from "./ListingCard";
+import { PrepPanel } from "./PrepPanel";
 
 type Step = "welcome" | "safety" | "danger" | "court" | "issue" | "outOfScope" | "zip" | "results";
 
@@ -40,6 +41,8 @@ export function Navigator() {
   const [results, setResults] = useState<PublicListing[] | null>(null);
   const [shown, setShown] = useState(PAGE);
   const [loadError, setLoadError] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const [searchMiss, setSearchMiss] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const t = UI[lang];
 
@@ -70,8 +73,26 @@ export function Navigator() {
     setDescription("");
     setZip("");
     setResults(null);
+    setSearchText("");
+    setSearchMiss(false);
     setStep("welcome");
   }
+
+  /** The welcome-screen search still goes through the safety check first; it only skips picking a category. */
+  function startFromSearch() {
+    const area = classifyIssue(searchText);
+    if (area && area !== "other") {
+      setIssue(area);
+      setSearchMiss(false);
+    } else {
+      setIssue(undefined);
+      setSearchMiss(true);
+    }
+    go("safety");
+  }
+
+  /** After the safety screens: straight to ZIP if the search already told us the problem. */
+  const afterSafety = () => go(issue ? "zip" : "issue");
 
   function chooseIssue(area: IssueArea | "other") {
     if (area === "other") {
@@ -135,9 +156,19 @@ export function Navigator() {
             <li><ShieldIcon size={16} /> {t.trustPrivate}</li>
             <li><ChatIcon size={16} /> {t.trustNotLawyer}</li>
           </ul>
-          <button type="button" className="btn primary big" onClick={() => go("safety")}>
+          <button type="button" className="btn primary big" onClick={() => { setIssue(undefined); setSearchMiss(false); go("safety"); }}>
             {t.start}
           </button>
+          <form className="welcome-search" onSubmit={(e) => { e.preventDefault(); startFromSearch(); }}>
+            <label htmlFor="welcome-search">{t.searchLabel}</label>
+            <div className="search-row">
+              <input
+                id="welcome-search" type="search" value={searchText} maxLength={300}
+                onChange={(e) => setSearchText(e.target.value)} placeholder={t.searchPlaceholder} autoComplete="off"
+              />
+              <button type="submit" className="btn soft" disabled={searchText.trim().length < 3}>{t.searchGo}</button>
+            </div>
+          </form>
         </div>
         <aside className="welcome-side" aria-label={t.safetyTitle}>
           <div className="alert danger">
@@ -188,7 +219,7 @@ export function Navigator() {
           <div className="tiles">
             <Tile tone="danger" icon={<AlertIcon />} label={t.safetyDanger} hint={t.safetyDangerHint} onClick={() => go("danger")} />
             <Tile tone="warn" icon={<PhoneIcon size={24} />} label={t.safetyCourt} hint={t.safetyCourtHint} onClick={() => go("court")} />
-            <Tile icon={<CheckIcon size={24} />} label={t.safetyNo} onClick={() => go("issue")} />
+            <Tile icon={<CheckIcon size={24} />} label={t.safetyNo} onClick={afterSafety} />
             <Tile icon={<ChatIcon />} label={t.safetyUnsure} onClick={() => go("court")} />
           </div>
         </>
@@ -201,7 +232,7 @@ export function Navigator() {
             <p>{t.dangerBody}</p>
             <a className="btn danger big" href="tel:911"><PhoneIcon /> 911</a>
           </div>
-          <button type="button" className="btn soft big" onClick={() => go("issue")}>{t.keepGoing}</button>
+          <button type="button" className="btn soft big" onClick={afterSafety}>{t.keepGoing}</button>
         </>
       )}
 
@@ -213,13 +244,14 @@ export function Navigator() {
             <a className="btn primary big" href="tel:7185571379"><PhoneIcon /> {RTC_PHONE}</a>
             <p className="small">{t.courtInBuilding}</p>
           </div>
-          <button type="button" className="btn soft big" onClick={() => go("issue")}>{t.keepGoing}</button>
+          <button type="button" className="btn soft big" onClick={afterSafety}>{t.keepGoing}</button>
         </>
       )}
 
       {step === "issue" && (
         <>
           <h1 className="question" ref={headingRef} tabIndex={-1}>{t.issueTitle}</h1>
+          {searchMiss && <p className="notice">{t.searchNoMatch}</p>}
           <div className="tiles">
             {(["housing", "benefits", "work", "debt", "immigration"] as const).map((a) => (
               <Tile key={a} tone={a} icon={ISSUE_ICONS[a]} label={t.issues[a].label} hint={t.issues[a].hint} selected={issue === a} onClick={() => chooseIssue(a)} />
@@ -304,7 +336,8 @@ export function Navigator() {
                 </div>
               ) : (
                 <>
-                  <p className="small">{t.referralNote}</p>
+                  <PrepPanel issue={issue} lang={lang} />
+                  <p className="small">{t.referralNote} {t.hoursNote}</p>
                   <div className="results">
                     {results.slice(0, shown).map((l) => (
                       <ListingCard key={l.id} listing={l} lang={lang} headingLevel="h2" reportHref={`/report/${l.id}`} />

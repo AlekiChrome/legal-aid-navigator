@@ -193,3 +193,29 @@ select { width: 100%; font: 17px var(--body); color: var(--ink); background: var
 .cat-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .cat-filter a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--sunk); color: var(--ink); text-decoration: none; font: 600 15px var(--head); }
 .cat-filter a[aria-current="page"] { background: var(--brand); color: #fff; }
+
+/* Welcome search */
+.welcome-search { margin-top: 22px; max-width: 520px; }
+.welcome-search label { display: block; font: 700 16px var(--head); margin-bottom: 8px; }
+.search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.search-row input { flex: 1 1 240px; }
+.search-row .btn { flex: none; min-height: 56px; }
+
+/* Card extras: kind + read aloud row, open-now chip */
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.card-top .kind { margin-bottom: 0; }
+.read-aloud { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--brand); font: 600 14px var(--head); cursor: pointer; }
+.read-aloud[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip.open { background: var(--brand-tint); color: var(--brand-strong); }
+.chip.closed { background: var(--sunk); color: #4a443c; }
+
+/* What to have ready */
+.prep { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 4px 20px; margin: 4px 0 14px; }
+.prep summary { font: 700 17px var(--head); min-height: 52px; display: flex; align-items: center; cursor: pointer; }
+.prep[open] { padding-bottom: 18px; }
+.prep-list { margin: 4px 0 10px; padding-left: 22px; }
+.prep-list li { margin: 6px 0; }
+.prep-from { margin-bottom: 2px; }
+.prep-sources { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.prep-sources li { margin: 4px 0; }
+.prep .read-aloud { margin-top: 10px; }

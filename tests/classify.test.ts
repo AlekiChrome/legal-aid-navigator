@@ -32,3 +32,13 @@ describe("classifyIssue", () => {
     expect(classifyIssue("hmm")).toBeUndefined();
   });
 });
+
+describe("welcome search phrases", () => {
+  it.each([
+    ["my landlord changed the locks", "housing"],
+    ["they cut my food stamps", "benefits"],
+    ["I wasn't paid overtime", "work"],
+  ])("%s -> %s", (input, expected) => {
+    expect(classifyIssue(input)).toBe(expected);
+  });
+});

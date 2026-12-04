@@ -28,6 +28,8 @@ type Msg = {
   resultsIntro: (count: number) => string;
   noResults: string;
   resultsFooter: (hasMore: boolean) => string;
+  readyIntro: string;
+  readyNote: string;
   noMore: string;
   call: (lines: string) => string;
   live: string;
@@ -66,7 +68,9 @@ const en: Msg = {
   noResults:
     "I don't have a checked listing for that yet, and I won't guess. Call 311 and ask for free legal help, or reply MENU to try another topic.",
   resultsFooter: (more) =>
-    `${more ? "Reply MORE for more options. " : ""}Reply CALL for help calling, MENU to start over, or STOP to end. A referral isn't a promise they can take your case.`,
+    `${more ? "Reply MORE for more options. " : ""}Reply READY for what to have ready when you call, CALL for help calling, MENU to start over, or STOP to end. A referral isn't a promise they can take your case.`,
+  readyIntro: "What to have ready when you call:",
+  readyNote: "General information, not legal advice. Bring what you have.",
   noMore: "That's every checked listing I have for this. Reply MENU to start over.",
   call: (lines) => `Call them directly:\n${lines}\nIf no one answers, call 311 and ask for free legal help.`,
   live: "Live navigators aren't available yet in this pilot. For now, call 311 and ask for free legal help.",
@@ -104,7 +108,9 @@ const es: Msg = {
   noResults:
     "Todavía no tengo un listado verificado para eso, y no voy a adivinar. Llame al 311 y pida ayuda legal gratis, o responda MENU para otro tema.",
   resultsFooter: (more) =>
-    `${more ? "Responda MAS para más opciones. " : ""}Responda LLAMAR para ayuda al llamar, MENU para empezar de nuevo, o PARAR para terminar. Un referido no garantiza que puedan tomar su caso.`,
+    `${more ? "Responda MAS para más opciones. " : ""}Responda LISTO para saber qué tener listo al llamar, LLAMAR para ayuda al llamar, MENU para empezar de nuevo, o PARAR para terminar. Un referido no garantiza que puedan tomar su caso.`,
+  readyIntro: "Qué tener listo cuando llame:",
+  readyNote: "Información general, no consejo legal. Traiga lo que tenga.",
   noMore: "Esos son todos los listados verificados que tengo. Responda MENU para empezar de nuevo.",
   call: (lines) => `Llame directamente:\n${lines}\nSi nadie contesta, llame al 311 y pida ayuda legal gratis.`,
   live: "Todavía no hay navegadores en vivo en este piloto. Por ahora, llame al 311 y pida ayuda legal gratis.",

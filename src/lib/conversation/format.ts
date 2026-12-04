@@ -1,4 +1,5 @@
 import { freshness, lastCheck, lastHumanVerification } from "../directory/freshness";
+import { describeOpenStatus, openStatus } from "../directory/openNow";
 import type { Listing } from "../directory/types";
 import { formatDate, MESSAGES, type Lang } from "../i18n/messages";
 
@@ -20,6 +21,8 @@ export function formatListing(listing: Listing, lang: Lang, n: number, now?: Dat
   if (listing.eligibility) lines.push(`${m.who}: ${listing.eligibility[lang]}`);
   lines.push(`${m.callLabel}: ${listing.phone}`);
   if (listing.hours) lines.push(`${m.hours}: ${listing.hours[lang]}`);
+  const open = openStatus(listing.schedule, now ?? new Date());
+  if (open) lines.push(describeOpenStatus(open, lang));
   if (listing.address) lines.push(listing.address);
   lines.push(`${m.source}: ${hostOf(listing.sources[0].url)}`);
   if (check) {
