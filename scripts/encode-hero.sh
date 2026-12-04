@@ -29,5 +29,8 @@ encode() { # name size-filter av1-crf h264-crf
 encode desktop "scale=1280:-2:flags=lanczos" 46 30
 encode mobile "crop=trunc(ih*3/8)*2:ih,scale=540:720:flags=lanczos" 48 32
 
-echo "Done. Sizes:"
+# Switch the landing page from the drawn scene to this footage.
+perl -pi -e 's/export const HERO_FOOTAGE = false;/export const HERO_FOOTAGE = true;/' src/lib/media/heroVideo.ts
+
+echo "Done. The landing page now uses this footage. Sizes:"
 ls -lh "$OUT" | awk 'NR>1 {print "  " $5 "\t" $9}'

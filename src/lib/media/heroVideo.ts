@@ -19,3 +19,9 @@ export function shouldPlayHeroVideo({ reducedMotion, saveData, effectiveType }: 
 export function heroVideoSize(viewportWidth: number): "mobile" | "desktop" {
   return viewportWidth <= 720 ? "mobile" : "desktop";
 }
+
+/**
+ * false: the landing page shows the drawn Brooklyn scene.
+ * true: it shows the encoded footage in public/hero/. `npm run hero:encode` sets this for you.
+ */
+export const HERO_FOOTAGE = false;

@@ -376,3 +376,45 @@ html, body { overflow-x: clip; }
 }
 .welcome:has(.hero-band) { padding-top: 0; }
 .hero-band .alert.court { color: var(--ink); }
+
+/* Drawn Brooklyn scene. One 16:9 frame covers the hero like a photo would, so every layer scales together. */
+.scene { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.scene-frame { position: absolute; top: 50%; left: 50%; width: max(100cqw, 100cqh * 16 / 9); height: max(100cqh, 100cqw * 9 / 16); transform: translate(-50%, -50%); }
+.sc-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sc-drift { position: absolute; top: 0; left: 0; width: 200%; height: 100%; display: block; will-change: transform; animation: sc-left 180s linear infinite; }
+@keyframes sc-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes sc-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes sc-fade { 0%, 30% { opacity: 0; } 70%, 100% { opacity: 1; } }
+.sc-clouds { animation-duration: 200s; }
+.sc-river { animation-duration: 70s; }
+.sc-east { animation-name: sc-right; animation-duration: 46s; }
+.sc-west { animation-duration: 38s; }
+.sc-car { animation-name: sc-right; animation-duration: 18s; }
+.sc-walk-east { animation-name: sc-right; animation-duration: 120s; }
+.sc-walk-west { animation-duration: 140s; }
+.sc-lights-a { will-change: opacity; animation: sc-fade 14s ease-in-out infinite alternate; }
+.sc-lights-b { will-change: opacity; animation: sc-fade 19s ease-in-out -7s infinite alternate; }
+.scene.is-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } }
+
+/* Landing: topics you can jump straight into, and a more visual "How it works" */
+h2.how-title { font: 800 22px/1.2 var(--head); color: var(--ink); letter-spacing: -0.01em; margin: 36px 0 0; }
+.topics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 4px; }
+.topic { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border: 2px solid transparent; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-align: left; cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
+.topic:hover { border-color: #c8ddd3; }
+.topic:active { transform: scale(0.985); }
+.topic-text { display: flex; flex-direction: column; gap: 2px; }
+.topic-text strong { font: 700 17px var(--head); }
+.topic-text span { color: var(--soft); font-size: 15px; line-height: 1.35; }
+.topic[data-tone="housing"] .tile-icon { background: #dff0e8; color: #1f5c4a; }
+.topic[data-tone="benefits"] .tile-icon { background: #e4ebfb; color: #2c4fa3; }
+.topic[data-tone="work"] .tile-icon { background: #fbeedb; color: #8a5a00; }
+.topic[data-tone="debt"] .tile-icon { background: #e6f2f4; color: #1d5a66; }
+.topic[data-tone="immigration"] .tile-icon { background: #f1e4f4; color: #7a3a8c; }
+.how { counter-reset: how; }
+.how li { padding: 22px 22px 22px 22px; display: flex; flex-direction: column; gap: 4px; }
+.how li::before { left: auto; right: 18px; top: 18px; background: #fbeedb; color: #8a5a00; }
+.how-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--brand); color: #fff; margin-bottom: 10px; }
+.how li strong { margin-bottom: 0; }
+.how .how-icon { color: #fff; }
+@media (min-width: 900px) { .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
