@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { ChatWidget } from "@/components/ChatWidget";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>Emergency: 911 · City help: 311</span>
           </div>
         </footer>
+        <ChatWidget />
       </body>
     </html>
   );

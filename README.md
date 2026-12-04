@@ -2,7 +2,7 @@
 
 A text-first guide that connects Brooklyn residents with free legal aid in their language. Every referral cites its source and shows when it was last checked.
 
-It works over **SMS, WhatsApp and the web**. It asks a few plain questions (language, a safety check, the problem, a ZIP code) and returns 1 to 3 organizations to call. By text, people can also just describe their problem in their own words. It **never gives legal advice**: every reply comes from reviewed, prewritten text and a verified directory record.
+It works over **SMS, WhatsApp and the web**, including an "Ask a question" chat button on every page. It asks a few plain questions (language, a safety check, the problem, a ZIP code) and returns 1 to 3 organizations to call. By text, people can also just describe their problem in their own words. It **never gives legal advice**: every reply comes from reviewed, prewritten text and a verified directory record.
 
 > Status: v1 in development. The seed directory is imported from public sources and is **not yet phone-verified**. Don't point real residents at it until the verification round and content review are done.
 
@@ -137,6 +137,7 @@ The code is in `src/lib/ai/understand.ts` (labels and redaction), `src/lib/conve
 | "Was this helpful?" (anonymous counts) | `src/components/Feedback.tsx`, `src/lib/store/feedback.ts` |
 | AI understanding (labels only) and redaction | `src/lib/ai/understand.ts` |
 | Safety rules that run before the AI | `src/lib/conversation/safety.ts` |
+| Chat button on every page (same messenger as SMS) | `src/components/ChatWidget.tsx`, `src/app/api/chat/route.ts` |
 | Message simulator (local only) | `src/app/dev/messages`, `src/components/MessageSimulator.tsx` |
 | Read aloud and voice choice | `src/components/ReadAloud.tsx`, `src/lib/i18n/voices.ts` |
 
