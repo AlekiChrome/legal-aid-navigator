@@ -45,3 +45,18 @@ describe("rate limit", () => {
     expect(allowMessage("visitor", now + 11 * 60 * 1000, 3)).toBe(true);
   });
 });
+
+describe("landing page video", async () => {
+  const { shouldPlayHeroVideo, heroVideoSize } = await import("@/lib/media/heroVideo");
+  it("only plays when the device has data and motion to spare", () => {
+    expect(shouldPlayHeroVideo({ reducedMotion: false, effectiveType: "4g" })).toBe(true);
+    expect(shouldPlayHeroVideo({ reducedMotion: true, effectiveType: "4g" })).toBe(false);
+    expect(shouldPlayHeroVideo({ reducedMotion: false, saveData: true })).toBe(false);
+    expect(shouldPlayHeroVideo({ reducedMotion: false, effectiveType: "3g" })).toBe(false);
+    expect(shouldPlayHeroVideo({ reducedMotion: false })).toBe(true); // browsers that don't report speed
+  });
+  it("sends phones the smaller file", () => {
+    expect(heroVideoSize(390)).toBe("mobile");
+    expect(heroVideoSize(1280)).toBe("desktop");
+  });
+});

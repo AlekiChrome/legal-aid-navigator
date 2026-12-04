@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:freshness": "tsx scripts/check-freshness.ts",
-    "partner:links": "tsx scripts/partner-links.ts"
+    "partner:links": "tsx scripts/partner-links.ts",
+    "hero:encode": "bash scripts/encode-hero.sh"
   },
   "dependencies": {
     "next": "^16.5.0",

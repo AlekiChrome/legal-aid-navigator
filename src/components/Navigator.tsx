@@ -12,6 +12,7 @@ import {
 } from "./Icons";
 import { ListingCard } from "./ListingCard";
 import { PrepPanel } from "./PrepPanel";
+import { HeroVideo } from "./HeroVideo";
 
 type Step = "welcome" | "safety" | "danger" | "court" | "issue" | "outOfScope" | "zip" | "results";
 
@@ -147,45 +148,50 @@ export function Navigator() {
   if (step === "welcome") {
     return (
       <section className="welcome">
-        <div className="welcome-top">{langToggle}</div>
-        <div className="welcome-main">
-          <h1 className="display">{t.welcomeTitle}</h1>
-          <p className="lede">{t.welcomeBody}</p>
-          <ul className="trust-list">
-            <li><CheckIcon /> {t.trustFree}</li>
-            <li><ShieldIcon size={16} /> {t.trustPrivate}</li>
-            <li><ChatIcon size={16} /> {t.trustNotLawyer}</li>
-          </ul>
-          <button type="button" className="btn primary big" onClick={() => { setIssue(undefined); setSearchMiss(false); go("safety"); }}>
-            {t.start}
-          </button>
-          <form className="welcome-search" onSubmit={(e) => { e.preventDefault(); startFromSearch(); }}>
-            <label htmlFor="welcome-search">{t.searchLabel}</label>
-            <div className="search-row">
-              <input
-                id="welcome-search" type="search" value={searchText} maxLength={300}
-                onChange={(e) => setSearchText(e.target.value)} placeholder={t.searchPlaceholder} autoComplete="off"
-              />
-              <button type="submit" className="btn soft" disabled={searchText.trim().length < 3}>{t.searchGo}</button>
+        <div className="hero-band">
+          <HeroVideo lang={lang} />
+          <div className="hero-inner">
+            <div className="welcome-top">{langToggle}</div>
+            <div className="welcome-main hero">
+              <h1 className="display">{t.welcomeTitle}</h1>
+              <p className="lede">{t.welcomeBody}</p>
+              <ul className="trust-list">
+                <li><CheckIcon /> {t.trustFree}</li>
+                <li><ShieldIcon size={16} /> {t.trustPrivate}</li>
+                <li><ChatIcon size={16} /> {t.trustNotLawyer}</li>
+              </ul>
+              <button type="button" className="btn primary big" onClick={() => { setIssue(undefined); setSearchMiss(false); go("safety"); }}>
+                {t.start}
+              </button>
+              <form className="welcome-search" onSubmit={(e) => { e.preventDefault(); startFromSearch(); }}>
+                <label htmlFor="welcome-search">{t.searchLabel}</label>
+                <div className="search-row">
+                  <input
+                    id="welcome-search" type="search" value={searchText} maxLength={300}
+                    onChange={(e) => setSearchText(e.target.value)} placeholder={t.searchPlaceholder} autoComplete="off"
+                  />
+                  <button type="submit" className="btn soft" disabled={searchText.trim().length < 3}>{t.searchGo}</button>
+                </div>
+              </form>
             </div>
-          </form>
+            <aside className="welcome-side" aria-label={t.safetyTitle}>
+              <div className="alert danger">
+                <AlertIcon />
+                <div>
+                  <strong>{t.dangerTitle}</strong>
+                  <p>{t.dangerBody}</p>
+                </div>
+              </div>
+              <div className="alert court">
+                <PhoneIcon size={22} />
+                <div>
+                  <strong>{t.safetyCourt}?</strong>
+                  <p>{t.courtTitle}: <a href="tel:7185571379">{RTC_PHONE}</a></p>
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
-        <aside className="welcome-side" aria-label={t.safetyTitle}>
-          <div className="alert danger">
-            <AlertIcon />
-            <div>
-              <strong>{t.dangerTitle}</strong>
-              <p>{t.dangerBody}</p>
-            </div>
-          </div>
-          <div className="alert court">
-            <PhoneIcon size={22} />
-            <div>
-              <strong>{t.safetyCourt}?</strong>
-              <p>{t.courtTitle}: <a href="tel:7185571379">{RTC_PHONE}</a></p>
-            </div>
-          </div>
-        </aside>
         <p className="how-title">{t.howTitle}</p>
         <ol className="how">
           {t.howSteps.map(([title, body]) => (
