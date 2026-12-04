@@ -5,7 +5,7 @@ import { classifyIssue } from "@/lib/conversation/classify";
 import type { PublicListing } from "@/lib/directory/present";
 import type { IssueArea } from "@/lib/directory/types";
 import { isBrooklynZip } from "@/lib/directory/zips";
-import type { Lang } from "@/lib/i18n/messages";
+import { LANGS, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import {
   AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, PinIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
@@ -20,6 +20,8 @@ const PROGRESS: Partial<Record<Step, number>> = { safety: 1, danger: 1, court: 1
 const TOTAL_STEPS = 4;
 const PAGE = 3;
 const RTC_PHONE = "(718) 557-1379";
+/** Language tags for the page, so screen readers and fonts use the right language. */
+const HTML_LANG: Record<Lang, string> = { en: "en", es: "es", zh: "zh-Hans" };
 
 const ISSUE_ICONS: Record<IssueArea | "other", ReactNode> = {
   housing: <HomeIcon />,
@@ -48,7 +50,7 @@ export function Navigator() {
   const t = UI[lang];
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = HTML_LANG[lang];
   }, [lang]);
 
   // Move focus to each new screen's heading so screen readers announce it.
@@ -140,9 +142,14 @@ export function Navigator() {
 
   const progress = PROGRESS[step];
   const langToggle = (
-    <button type="button" className="lang-toggle" onClick={() => setLang(t.otherLang)} lang={t.otherLang}>
-      <GlobeIcon size={18} /> {UI[t.otherLang].langName}
-    </button>
+    <div className="lang-switch" role="group" aria-label="Language · Idioma · 语言">
+      <GlobeIcon size={18} />
+      {LANGS.map((l) => (
+        <button key={l} type="button" lang={HTML_LANG[l]} aria-pressed={lang === l} onClick={() => setLang(l)}>
+          {UI[l].langName}
+        </button>
+      ))}
+    </div>
   );
 
   if (step === "welcome") {

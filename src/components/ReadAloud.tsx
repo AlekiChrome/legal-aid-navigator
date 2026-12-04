@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Lang } from "@/lib/i18n/messages";
+import { LOCALES, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { pickVoice, speechChunks } from "@/lib/i18n/voices";
 
@@ -60,7 +60,7 @@ export function ReadAloud({ text, lang }: { text: string; lang: Lang }) {
       if (run !== runRef.current) return;
       if (i >= chunks.length) return setSpeaking(false);
       const u = new SpeechSynthesisUtterance(chunks[i]);
-      u.lang = voice?.lang ?? (lang === "es" ? "es-US" : "en-US");
+      u.lang = voice?.lang ?? LOCALES[lang];
       if (voice) u.voice = voice;
       u.rate = 0.92;
       u.pitch = 1;

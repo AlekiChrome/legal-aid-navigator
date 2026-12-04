@@ -10,10 +10,11 @@ type Bubble = { id: number; from: "you" | "app"; text: string; options: Option[]
 const GREETING: Bubble = {
   id: 0,
   from: "app",
-  text: "Hi! Tell me what's going on, in your own words, and I'll find free legal help in Brooklyn.\n¡Hola! Cuénteme qué pasa, en sus propias palabras, y le busco ayuda legal gratis en Brooklyn.",
+  text: "Hi! Tell me what's going on, in your own words, and I'll find free legal help in Brooklyn.\n¡Hola! Cuénteme qué pasa, en sus propias palabras, y le busco ayuda legal gratis en Brooklyn.\n您好！用您自己的话告诉我发生了什么，我帮您在布鲁克林找免费法律帮助。",
   options: [
     { send: "1", label: "English" },
     { send: "2", label: "Español" },
+    { send: "3", label: "中文" },
   ],
 };
 
@@ -109,7 +110,7 @@ export function ChatWidget() {
             <Logo inverse />
             <span className="chat-title">
               <strong id="chat-title">Ask the guide</strong>
-              <small>Not a lawyer · En español también</small>
+              <small>Not a lawyer · Español · 中文</small>
             </span>
             <button type="button" className="chat-close" onClick={close} aria-label="Close chat">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
@@ -118,7 +119,7 @@ export function ChatWidget() {
             </button>
           </header>
           <p className="chat-emergency">
-            In danger? <a href="tel:911">Call 911</a> · ¿En peligro? <a href="tel:911">Llame al 911</a>
+            In danger? <a href="tel:911">Call 911</a> · ¿En peligro? <a href="tel:911">Llame al 911</a> · 有危险？<a href="tel:911">拨打 911</a>
           </p>
 
           <ol className="chat-thread" ref={threadRef} aria-live="polite" aria-busy={sending}>
@@ -177,7 +178,7 @@ export function ChatWidget() {
               ref={inputRef}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Type here · Escriba aquí"
+              placeholder="Type here · Escriba aquí · 在此输入"
               autoComplete="off"
               maxLength={600}
             />

@@ -1,5 +1,5 @@
 import type { PublicListing } from "@/lib/directory/present";
-import { formatDate, type Lang } from "@/lib/i18n/messages";
+import { formatDate, PUNCT, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { CheckIcon, ExternalIcon, PhoneIcon, PinIcon } from "./Icons";
 import { speakablePhone } from "@/lib/i18n/speech";
@@ -11,17 +11,18 @@ type Props = { listing: PublicListing; lang: Lang; reportHref?: string; headingL
 /** One organization: what they do, how to reach them, and why you can trust the details. */
 export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3", showFeedback = false }: Props) {
   const t = UI[lang];
+  const p = PUNCT[lang];
   const Heading = headingLevel;
   const date = l.checkedOn ? formatDate(l.checkedOn, lang) : undefined;
   const spoken = [
     l.name,
     t.kinds[l.kind],
     l.summary,
-    `${t.helpsWithTitle}: ${l.helpsWith.join(". ")}`,
-    l.eligibility && `${t.whoTitle}: ${l.eligibility}`,
+    `${t.helpsWithTitle}${p.colon}${l.helpsWith.join(lang === "zh" ? "。" : ". ")}`,
+    l.eligibility && `${t.whoTitle}${p.colon}${l.eligibility}`,
     l.openNow?.label,
-    l.hours && `${t.hours}: ${l.hours}`,
-    `${t.callNow}: ${speakablePhone(l.phone)}`,
+    l.hours && `${t.hours}${p.colon}${l.hours}`,
+    `${t.callNow}${p.colon}${speakablePhone(l.phone)}`,
   ]
     .filter(Boolean)
     .join(". ");
@@ -51,7 +52,7 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3",
       )}
       {(l.address || l.hours || l.languages.length > 0) && (
         <p className="listing-meta" style={{ marginTop: 10 }}>
-          {[l.address, l.hours && `${t.hours}: ${l.hours}`, l.languages.length > 0 && `${t.languagesLabel}: ${l.languages.join(", ")}`]
+          {[l.address, l.hours && `${t.hours}${p.colon}${l.hours}`, l.languages.length > 0 && `${t.languagesLabel}${p.colon}${l.languages.join(lang === "zh" ? "、" : ", ")}`]
             .filter(Boolean)
             .join(" · ")}
         </p>
@@ -75,7 +76,7 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3",
         {l.sources.slice(0, 1).map((s) => (
           <li key={s.url} className="chip">
             <a href={s.url} target="_blank" rel="noopener noreferrer">
-              {t.source}: {s.host} <ExternalIcon />
+              {t.source}{p.colon}{s.host} <ExternalIcon />
             </a>
           </li>
         ))}

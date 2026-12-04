@@ -10,8 +10,8 @@ import { INITIAL_STATE, respond, type State } from "./engine";
  * keywords like MENU or STOP, and a bare ZIP code. Skipping it there is
  * faster, cheaper and sends less text out.
  */
-const SIMPLE = /^\s*(\d{1,5}|[a-záéíóúñ]+)\s*[.!?]*\s*$/i;
-const STOP_WORDS = /^\s*(stop|stopall|unsubscribe|cancel|end|quit|parar|baja|alto)\s*$/i;
+const SIMPLE = /^\s*(\d{1,5}|[a-záéíóúñ]+|[\u4e00-\u9fff]{1,4})\s*[.!?。！？]*\s*$/i;
+const STOP_WORDS = /^\s*(stop|stopall|unsubscribe|cancel|end|quit|parar|baja|alto|停止|退订)\s*$/i;
 
 export function needsUnderstanding(text: string): boolean {
   if (STOP_WORDS.test(text)) return false;

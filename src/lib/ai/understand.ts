@@ -23,7 +23,7 @@ export const INTENTS = [
 ] as const;
 
 export const UnderstandingSchema = z.object({
-  language: z.enum(["en", "es", "other"]).nullable(),
+  language: z.enum(["en", "es", "zh", "other"]).nullable(),
   issue: z.enum([...ISSUE_AREAS, "other"]).nullable(),
   zip: z
     .string()
@@ -40,7 +40,7 @@ export type UnderstandFn = (text: string) => Promise<Understanding | null>;
 const PROMPT = `You label text messages sent to a free legal aid referral service in Brooklyn, New York.
 You never reply to the person. You only fill in the labels with the record_labels tool.
 
-language: the language the person writes in ("en", "es", or "other"). null if you can't tell (for example "11226" or "ok").
+language: the language the person writes in ("en", "es", "zh" for Chinese in any script, or "other"). null if you can't tell (for example "11226" or "ok").
 issue: the legal problem area, or null if none is described.
   housing = eviction, landlord, rent, repairs, heat, lockouts, NYCHA, tenant rights
   benefits = SNAP/food stamps, cash assistance, Medicaid, SSI, HRA, fair hearings
@@ -62,7 +62,7 @@ const TOOL = {
   input_schema: {
     type: "object",
     properties: {
-      language: { type: ["string", "null"], enum: ["en", "es", "other", null] },
+      language: { type: ["string", "null"], enum: ["en", "es", "zh", "other", null] },
       issue: { type: ["string", "null"], enum: [...ISSUE_AREAS, "other", null] },
       zip: { type: ["string", "null"], description: "5 digits, or null" },
       urgency: { type: "string", enum: ["danger", "court_soon", "none", "unknown"] },

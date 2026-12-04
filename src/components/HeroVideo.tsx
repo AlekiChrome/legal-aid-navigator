@@ -6,6 +6,8 @@ import { HERO_FOOTAGE, heroVideoSize, shouldPlayHeroVideo } from "@/lib/media/he
 import { HeroScene } from "./HeroScene";
 
 const BASE = "/hero/brooklyn";
+const PLAY: Record<Lang, string> = { en: "Play animation", es: "Reproducir animación", zh: "播放动画" };
+const PAUSE: Record<Lang, string> = { en: "Pause animation", es: "Pausar animación", zh: "暂停动画" };
 
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 
@@ -63,9 +65,7 @@ export function HeroVideo({ lang }: { lang: Lang }) {
   }, [paused, ready]);
 
   const showButton = HERO_FOOTAGE ? ready : moves;
-  const label = userPaused
-    ? lang === "es" ? "Reproducir animación" : "Play animation"
-    : lang === "es" ? "Pausar animación" : "Pause animation";
+  const label = (userPaused ? PLAY : PAUSE)[lang];
 
   return (
     <div className="hero-media" ref={boxRef}>

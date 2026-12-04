@@ -45,25 +45,26 @@ export type EngineOptions = {
 export const INITIAL_STATE: State = { step: "language", shown: 0, sentIds: [] };
 
 const KEYWORDS = {
-  stop: ["stop", "stopall", "unsubscribe", "cancel", "end", "quit", "parar", "baja", "alto"],
-  restart: ["menu", "menú", "start", "restart", "help", "hi", "hello", "inicio", "hola", "ayuda"],
-  more: ["more", "mas", "más"],
-  call: ["call", "llamar"],
-  live: ["live", "vivo", "human", "humano", "person", "persona"],
-  emergency: ["emergency", "emergencia", "911"],
-  skip: ["skip", "saltar", "omitir"],
-  ready: ["ready", "listo", "lista"],
-  open: ["open", "open now", "abierto", "abierto ahora", "abiertos"],
+  stop: ["stop", "stopall", "unsubscribe", "cancel", "end", "quit", "parar", "baja", "alto", "停止", "退订"],
+  restart: ["menu", "menú", "start", "restart", "help", "hi", "hello", "inicio", "hola", "ayuda", "菜单", "你好", "您好", "开始", "帮助"],
+  more: ["more", "mas", "más", "更多"],
+  call: ["call", "llamar", "电话", "打电话"],
+  live: ["live", "vivo", "human", "humano", "person", "persona", "真人", "人工"],
+  emergency: ["emergency", "emergencia", "911", "紧急"],
+  skip: ["skip", "saltar", "omitir", "跳过"],
+  ready: ["ready", "listo", "lista", "准备"],
+  open: ["open", "open now", "abierto", "abierto ahora", "abiertos", "营业", "开门"],
 };
 
-const SPANISH_STARTERS = new Set(["hola", "ayuda", "inicio", "menú"]);
+/** Greetings that also pick the language. */
+const STARTERS: Record<string, Lang> = { hola: "es", ayuda: "es", inicio: "es", "menú": "es", "你好": "zh", "您好": "zh", "菜单": "zh", "开始": "zh", "帮助": "zh" };
 
 function is(text: string, list: string[]): boolean {
   return list.includes(text);
 }
 
 export function respond(state: State, input: string, opts: EngineOptions = {}): Turn {
-  const text = input.trim().toLowerCase().replace(/[.!?¡¿]+$/u, "");
+  const text = input.trim().toLowerCase().replace(/[.!?¡¿。！？]+$/u, "");
   const lang: Lang = state.lang ?? "en";
   const m = MESSAGES[lang];
   const u = opts.understanding ?? null;
@@ -80,7 +81,7 @@ export function respond(state: State, input: string, opts: EngineOptions = {}): 
     if (state.lang) {
       return { replies: [m.issueMenu], state: { ...INITIAL_STATE, step: "issue", lang: state.lang } };
     }
-    if (SPANISH_STARTERS.has(text)) return chooseLanguage("es");
+    if (STARTERS[text]) return chooseLanguage(STARTERS[text]);
     return { replies: [MESSAGES.en.languageMenu], state: { ...INITIAL_STATE } };
   }
 
@@ -111,12 +112,13 @@ export function respond(state: State, input: string, opts: EngineOptions = {}): 
     case "language": {
       if (text === "1" || text === "english" || text === "ingles" || text === "inglés") return chooseLanguage("en");
       if (text === "2" || text === "español" || text === "espanol" || text === "spanish") return chooseLanguage("es");
+      if (text === "3" || text === "中文" || text === "chinese" || text === "zhongwen" || text === "普通话") return chooseLanguage("zh");
       if (u?.language === "other") {
         return { replies: [MESSAGES.en.otherLanguage, MESSAGES.en.languageMenu], state };
       }
       // Someone may start by describing their problem. Pick their language and keep what they said.
       if (issue || urgency) {
-        const chosen: Lang = u?.language === "en" || u?.language === "es" ? u.language : guessLanguage(input);
+        const chosen: Lang = u?.language ?? guessLanguage(input);
         const cm = MESSAGES[chosen];
         const next: State = {
           ...INITIAL_STATE,

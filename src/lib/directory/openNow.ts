@@ -49,20 +49,27 @@ export function openStatus(schedule: ScheduleBlock[] | undefined, now: Date): Op
 const DAY_NAMES: Record<Lang, string[]> = {
   en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   es: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+  zh: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
 };
 
 function clock(hhmm: string, lang: Lang): string {
   const h = Number(hhmm.slice(0, 2));
   const m = hhmm.slice(3, 5);
   const h12 = h % 12 || 12;
+  if (lang === "zh") return `${h < 12 ? "上午" : "下午"}${h12}${m === "00" ? "点" : `:${m}`}`;
   const suffix = h < 12 ? "am" : "pm";
   return m === "00" ? `${h12}${suffix}` : `${h12}:${m}${suffix}`;
 }
 
+const STATUS: Record<Lang, { open: (t: string) => string; closed: (when: string, t: string) => string; today: string }> = {
+  en: { open: (t) => `Open now · closes ${t}`, closed: (w, t) => `Closed · opens ${w} at ${t}`, today: "today" },
+  es: { open: (t) => `Abierto ahora · cierra a las ${t}`, closed: (w, t) => `Cerrado · abre ${w} a las ${t}`, today: "hoy" },
+  zh: { open: (t) => `营业中 · ${t}关门`, closed: (w, t) => `已关门 · ${w}${t}开门`, today: "今天" },
+};
+
 export function describeOpenStatus(s: OpenStatus, lang: Lang): string {
-  if (s.state === "open") return lang === "es" ? `Abierto ahora · cierra a las ${clock(s.closesAt, lang)}` : `Open now · closes ${clock(s.closesAt, lang)}`;
-  const when = s.today
-    ? lang === "es" ? "hoy" : "today"
-    : DAY_NAMES[lang][s.opensDay];
-  return lang === "es" ? `Cerrado · abre ${when} a las ${clock(s.opensAt, lang)}` : `Closed · opens ${when} at ${clock(s.opensAt, lang)}`;
+  const words = STATUS[lang];
+  if (s.state === "open") return words.open(clock(s.closesAt, lang));
+  const when = s.today ? words.today : DAY_NAMES[lang][s.opensDay];
+  return words.closed(when, clock(s.opensAt, lang));
 }

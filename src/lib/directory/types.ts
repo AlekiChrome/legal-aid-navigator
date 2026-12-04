@@ -22,8 +22,8 @@ export const VerificationSchema = z.object({
   note: z.string().optional(),
 });
 
-const Localized = z.object({ en: z.string(), es: z.string() });
-const LocalizedList = z.object({ en: z.array(z.string()).min(1), es: z.array(z.string()).min(1) });
+const Localized = z.object({ en: z.string(), es: z.string(), zh: z.string() });
+const LocalizedList = z.object({ en: z.array(z.string()).min(1), es: z.array(z.string()).min(1), zh: z.array(z.string()).min(1) });
 
 export const ListingSchema = z
   .object({

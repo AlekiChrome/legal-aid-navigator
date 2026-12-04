@@ -19,7 +19,7 @@ export default function LimitationsPage() {
           numbers removed, only to sort it into a topic. It never writes the replies, and it can misread a message. If it
           does, reply MENU to pick from the list.
         </li>
-        <li>Translations are reviewed by community members and may be imperfect. Tell us if something reads wrong.</li>
+        <li>It works in English, Spanish and Chinese (Simplified). The Spanish and Chinese translations are still being checked by community members and may be imperfect. Tell us if something reads wrong. For other languages, call 311 and ask for a free interpreter.</li>
         <li>It doesn&apos;t work without a phone or internet. Partner offices and libraries remain the offline path.</li>
       </ul>
     </>

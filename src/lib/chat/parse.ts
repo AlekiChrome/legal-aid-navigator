@@ -33,18 +33,18 @@ export function linkPhones(text: string): Piece[] {
   return pieces;
 }
 
-const QUICK: { word: RegExp; en: Option; es: Option }[] = [
-  { word: /\bMORE\b|\bMAS\b/, en: { send: "MORE", label: "More options" }, es: { send: "MAS", label: "Más opciones" } },
-  { word: /\bREADY\b|\bLISTO\b/, en: { send: "READY", label: "What to have ready" }, es: { send: "LISTO", label: "Qué tener listo" } },
-  { word: /\bCALL\b|\bLLAMAR\b/, en: { send: "CALL", label: "Phone numbers" }, es: { send: "LLAMAR", label: "Números de teléfono" } },
-  { word: /\bSKIP\b|\bSALTAR\b/, en: { send: "SKIP", label: "Skip" }, es: { send: "SALTAR", label: "Omitir" } },
-  { word: /\bMENU\b/, en: { send: "MENU", label: "Start over" }, es: { send: "MENU", label: "Empezar de nuevo" } },
+const QUICK: { word: RegExp; en: Option; es: Option; zh: Option }[] = [
+  { word: /\bMORE\b|\bMAS\b|“更多”/, en: { send: "MORE", label: "More options" }, es: { send: "MAS", label: "Más opciones" }, zh: { send: "更多", label: "更多选择" } },
+  { word: /\bREADY\b|\bLISTO\b|“准备”/, en: { send: "READY", label: "What to have ready" }, es: { send: "LISTO", label: "Qué tener listo" }, zh: { send: "准备", label: "要准备什么" } },
+  { word: /\bCALL\b|\bLLAMAR\b|“电话”/, en: { send: "CALL", label: "Phone numbers" }, es: { send: "LLAMAR", label: "Números de teléfono" }, zh: { send: "电话", label: "电话号码" } },
+  { word: /\bSKIP\b|\bSALTAR\b|“跳过”/, en: { send: "SKIP", label: "Skip" }, es: { send: "SALTAR", label: "Omitir" }, zh: { send: "跳过", label: "跳过" } },
+  { word: /\bMENU\b|“菜单”/, en: { send: "MENU", label: "Start over" }, es: { send: "MENU", label: "Empezar de nuevo" }, zh: { send: "菜单", label: "重新开始" } },
 ];
 
 /** Quick replies for the keywords a reply mentions. STOP is left out on the web: closing the chat does the same. */
 export function quickReplies(reply: string): Option[] {
-  const es = /\bResponda\b|\bEnvíe\b/.test(reply);
-  return QUICK.filter((q) => q.word.test(reply)).map((q) => (es ? q.es : q.en));
+  const lang = /[\u4e00-\u9fff]/.test(reply) ? "zh" : /\bResponda\b|\bEnvíe\b/.test(reply) ? "es" : "en";
+  return QUICK.filter((q) => q.word.test(reply)).map((q) => q[lang]);
 }
 
 /**
@@ -55,12 +55,13 @@ export function quickReplies(reply: string): Option[] {
 export function webText(reply: string): string {
   return reply
     .split("\n")
-    .map((line) =>
-      line
-        .split(/(?<=[.!?])\s+/)
-        .filter((s) => !/^(Reply|Responda)\b/.test(s.trim()))
-        .join(" "),
-    )
+    .map((line) => {
+      const chinese = /[\u4e00-\u9fff]/.test(line);
+      return line
+        .split(chinese ? /(?<=[。！？])/ : /(?<=[.!?])\s+/)
+        .filter((s) => !/^(Reply|Responda|回复)/.test(s.trim()))
+        .join(chinese ? "" : " ");
+    })
     .filter((line, i, all) => line.trim() || (i > 0 && all[i - 1].trim()))
     .join("\n")
     .trim();

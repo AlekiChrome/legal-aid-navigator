@@ -1,6 +1,6 @@
 # Brooklyn Legal Aid Navigator
 
-A text-first guide that connects Brooklyn residents with free legal aid in their language. Every referral cites its source and shows when it was last checked.
+A text-first guide that connects Brooklyn residents with free legal aid in their language: English, Spanish and Chinese (Simplified). Every referral cites its source and shows when it was last checked.
 
 It works over **SMS, WhatsApp and the web**, including an "Ask a question" chat button on every page. It asks a few plain questions (language, a safety check, the problem, a ZIP code) and returns 1 to 3 organizations to call. By text, people can also just describe their problem in their own words. It **never gives legal advice**: every reply comes from reviewed, prewritten text and a verified directory record.
 
@@ -71,7 +71,7 @@ The people most likely to need free legal aid are also the most likely to be on 
 **Read aloud.** Every result card and every "What to have ready" checklist has a Read aloud button.
 
 - It uses the voice already built into the phone or computer, so nothing is recorded or sent anywhere, and it costs nothing.
-- It picks the clearest, most natural voice the device has in English or Spanish (voices labeled Natural, Neural, Premium or Enhanced, Google voices on Android and Chrome, and Siri-quality voices on Apple devices) and skips novelty and robotic voices.
+- It picks the clearest, most natural voice the device has in English, Spanish or Chinese (voices labeled Natural, Neural, Premium or Enhanced, Google voices on Android and Chrome, and Siri-quality voices on Apple devices) and skips novelty and robotic voices.
 - It reads a little slower than normal, with a short pause between sentences, and says phone numbers digit by digit.
 - It's a real toggle (`aria-pressed`), so screen readers announce whether it's on, and it hides itself on browsers that can't speak.
 - Tip for testers: on a Mac or iPhone, go to Settings → Accessibility → Spoken Content → Voices and download a "Premium" or "Enhanced" voice. Read aloud will start using it on its own.
@@ -87,12 +87,14 @@ The people most likely to need free legal aid are also the most likely to be on 
 
 - Buttons and tiles are large, with most tap targets at least 44px tall.
 - Every step can be done with a keyboard. Focus moves to the new question's heading on each step, so screen readers read it out.
-- English and Spanish everywhere, switchable on any screen.
+- English, Spanish and Chinese (Simplified) everywhere, switchable on any screen. The page's language tag changes with it, so screen readers pronounce each language correctly and Chinese uses the device's own Chinese font.
+- By text message, reply 1, 2 or 3 to pick a language, or just write in your language and the guide answers in it.
 - No smartphone needed: the whole flow works over SMS and WhatsApp, and every path ends with a phone number for a real person.
 
 **Known gaps** (being fixed in the next round, along with an automated audit)
 
-- The page's language tag stays English when switched to Spanish, so screen readers may use the wrong pronunciation.
+- The Chinese and Spanish translations are drafts until community reviewers check them (see `docs/CONTENT_REVIEW.md`).
+- The public Directory page is English-only for now.
 - A few smaller chips and filters are 40px tall instead of 44px.
 - Listing hours and some details are still English-only.
 
@@ -125,7 +127,7 @@ The code is in `src/lib/ai/understand.ts` (labels and redaction), `src/lib/conve
 | Area | Where |
 | --- | --- |
 | Conversation engine (pure, fully tested state machine) | `src/lib/conversation/engine.ts` |
-| Keyword classifier, English and Spanish | `src/lib/conversation/classify.ts` |
+| Keyword classifier, English, Spanish and Chinese | `src/lib/conversation/classify.ts` |
 | All resident-facing messages, per language | `src/lib/i18n/messages.ts` |
 | Directory data, schema, freshness rules | `data/listings.json`, `src/lib/directory/` |
 | SMS and WhatsApp webhook (Twilio, signature-checked) | `src/app/api/sms/route.ts` |
@@ -172,7 +174,8 @@ curl -X POST localhost:3000/api/sms -d "From=%2B17185550100" --data-urlencode "B
 - [ ] Phone-verify every listing (see `docs/VERIFICATION.md`)
 - [ ] Attorney and resident review of every message (see `docs/CONTENT_REVIEW.md`)
 - [ ] Replace the in-memory session store and file-based corrections store with Redis or Postgres
-- [ ] Translate listing hours and other fields that are still English-only
+- [ ] Community review of the Spanish and Chinese translations, then add Traditional Chinese
+- [ ] Budget for Chinese text messages: SMS in Chinese characters fits 70 characters per segment instead of 160, so each reply costs more to send
 - [ ] Opt-in follow-up text ("Did you reach someone?") to measure connections
 - [ ] Live navigator and partner callback queue
 - [ ] Use an AI provider account with zero data retention, and name the provider on the Limits page

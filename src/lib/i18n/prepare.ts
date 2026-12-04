@@ -23,6 +23,12 @@ export const PREPARE: Record<IssueArea, Prep> = {
         "Su contrato de alquiler, recibos de renta y cartas de su casero",
         "Su fecha de corte, si tiene una",
       ],
+      zh: [
+        "您收到的所有法院文件，或法院寄来的明信片",
+        "带照片的身份证件",
+        "您的租约、房租收据和房东的信件",
+        "您的出庭日期（如果有）",
+      ],
     },
     sources: [
       { label: "NY Courts: Answering a case in Housing Court", url: "https://www.nycourts.gov/courtsnychousing/answering.shtml" },
@@ -42,6 +48,12 @@ export const PREPARE: Record<IssueArea, Prep> = {
         "La fecha del aviso: puede pedir una Audiencia Imparcial dentro de 60 días para asistencia en efectivo o Medicaid, y 90 días para SNAP",
         "Su número de caso (está en el aviso)",
         "Papeles que apoyen su versión, como talones de pago u otras cartas de HRA",
+      ],
+      zh: [
+        "您收到的福利通知全文，正反两面",
+        "通知上的日期：现金援助或 Medicaid 可在 60 天内、SNAP 可在 90 天内申请公平听证（Fair Hearing）",
+        "您的案件编号（在通知上）",
+        "能支持您说法的文件，例如工资单或 HRA 的其他信件",
       ],
     },
     sources: [
@@ -63,6 +75,12 @@ export const PREPARE: Record<IssueArea, Prep> = {
         "Textos o mensajes con su empleador",
         "El nombre y la dirección de su empleador",
       ],
+      zh: [
+        "工资单、支票或银行存款记录",
+        "您自己记录的工作日期和工时",
+        "与雇主的短信或消息",
+        "雇主的名称和地址",
+      ],
     },
     sources: [
       { label: "NY Department of Labor: Unpaid wages claim (LS 223)", url: "https://forms.labor.ny.gov/WP/LS223.2.pdf" },
@@ -83,6 +101,12 @@ export const PREPARE: Record<IssueArea, Prep> = {
         "Cartas del cobrador de deudas",
         "Sus propios registros de pagos",
       ],
+      zh: [
+        "如果您被起诉，请带上传票和起诉书（上面可能写着 \"Consumer Credit Transaction\"）",
+        "您收到文件的日期。答辩有截止日期，所以不要等",
+        "讨债公司寄来的信件",
+        "您自己的付款记录",
+      ],
     },
     sources: [
       { label: "NY Courts: You got a summons in a consumer debt case", url: "https://www.nycourts.gov/help/problems-money/you-got-summons-consumer-debt-case" },
@@ -102,6 +126,12 @@ export const PREPARE: Record<IssueArea, Prep> = {
         "Pasaportes y cualquier identificación",
         "Prueba de estatus, como tarjeta de residencia, visa, permiso de trabajo o avisos de recibo",
         "Solo un abogado o un representante acreditado por la BIA puede dar consejo legal de inmigración. Evite a los \"notarios\"",
+      ],
+      zh: [
+        "您收到的所有关于移民案件的文件，包括您的“A 号码”（如果有）",
+        "护照和任何身份证件",
+        "身份证明，例如绿卡、签证、工作许可或收据通知",
+        "只有律师或 BIA 认可的代表才能提供移民法律意见。请远离“notario”（自称公证人的非律师）",
       ],
     },
     sources: [

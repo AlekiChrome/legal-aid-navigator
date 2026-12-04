@@ -5,12 +5,14 @@
  * Review status matters: a translation isn't "live" until a fluent community
  * reviewer and the partner attorney have approved it. See docs/CONTENT_REVIEW.md.
  */
-export const LANGS = ["en", "es"] as const;
+export const LANGS = ["en", "es", "zh"] as const;
 export type Lang = (typeof LANGS)[number];
 
 export const REVIEW_STATUS: Record<Lang, { reviewedBy: string | null; reviewedOn: string | null }> = {
   en: { reviewedBy: null, reviewedOn: null },
   es: { reviewedBy: null, reviewedOn: null },
+  /** Simplified Chinese, drafted for review. Needs a fluent community reviewer before launch. */
+  zh: { reviewedBy: null, reviewedOn: null },
 };
 
 type Msg = {
@@ -54,7 +56,7 @@ type Msg = {
 
 const en: Msg = {
   languageMenu:
-    "Brooklyn Legal Aid Navigator. Reply 1 for English.\nNavegador de Ayuda Legal de Brooklyn. Responda 2 para español.",
+    "Brooklyn Legal Aid Navigator. Reply 1 for English.\nNavegador de Ayuda Legal de Brooklyn. Responda 2 para español.\n布鲁克林法律援助导航。中文请回复 3。",
   welcome:
     "Hi. I'm an automated guide, not a lawyer. I help you find free legal help in Brooklyn. I don't save your messages. Reply STOP anytime.",
   safety:
@@ -85,7 +87,7 @@ const en: Msg = {
   openNowIntro: "Right now (New York time):",
   hoursUnknown: "hours not listed, call to check",
   otherLanguage:
-    "Right now this guide works in English and Spanish. For help in another language, call 311 and ask for an interpreter. It's free.",
+    "Right now this guide works in English, Spanish and Chinese. For help in another language, call 311 and ask for an interpreter. It's free.",
   checkedPhone: (d) => `Phone-checked ${d}`,
   checkedPage: (d) => `From official listing, ${d}. Not yet phone-checked`,
   checkedOrg: (d) => `Confirmed by the organization ${d}`,
@@ -132,7 +134,7 @@ const es: Msg = {
   openNowIntro: "Ahora mismo (hora de Nueva York):",
   hoursUnknown: "horario no publicado, llame para confirmar",
   otherLanguage:
-    "Por ahora esta guía funciona en inglés y español. Para ayuda en otro idioma, llame al 311 y pida un intérprete. Es gratis.",
+    "Por ahora esta guía funciona en inglés, español y chino. Para ayuda en otro idioma, llame al 311 y pida un intérprete. Es gratis.",
   checkedPhone: (d) => `Verificado por teléfono ${d}`,
   checkedPage: (d) => `Del listado oficial, ${d}. Aún no verificado por teléfono`,
   checkedOrg: (d) => `Confirmado por la organización ${d}`,
@@ -147,11 +149,69 @@ const es: Msg = {
   kinds: { legal_aid: "Abogados gratis", hotline: "Línea de la ciudad", info_center: "Información legal, no abogados" },
 };
 
-export const MESSAGES: Record<Lang, Msg> = { en, es };
+/** Simplified Chinese. Drafted for review: see docs/CONTENT_REVIEW.md. */
+const zh: Msg = {
+  languageMenu: en.languageMenu,
+  welcome:
+    "您好。我是自动指南，不是律师。我帮您在布鲁克林找到免费法律帮助。我不会保存您的信息。随时回复“停止”即可退出。",
+  safety:
+    "首先：现在有人有危险吗？或者您 2 天内要出庭吗？\n1 是，有人有危险\n2 是，2 天内要出庭\n3 没有\n4 不确定",
+  emergency: "如果有人有危险，请立即拨打 911。之后随时发送“菜单”就可以回到这里。",
+  courtSoon:
+    "如果 2 天内要出庭，请立即拨打“律师权利”（Right to Counsel）热线：(718) 557-1379 或 (212) 962-4795，周一至周五上午 9 点至下午 5 点。如果您已经在法院，请向书记员询问免费律师。",
+  issueMenu:
+    "您需要哪方面的帮助？\n1 住房（驱逐、维修、房东）\n2 福利（SNAP 食品券、现金援助、Medicaid 医疗补助）\n3 工作（欠薪、被解雇）\n4 钱和债务（讨债、破产）\n5 移民\n6 其他",
+  issueUnclear: "抱歉，我没看懂。请回复 1 到 6 之间的数字。",
+  outOfScope:
+    "本指南提供布鲁克林的住房、福利、工作、钱和债务，以及移民方面的帮助。其他问题请拨打 311，或在 lawhelpny.org 查找免费法律服务。",
+  zipAsk: "您在布鲁克林的邮政编码（ZIP）是多少？回复“跳过”可以跳过。",
+  zipNotBrooklyn: "这个邮政编码不在布鲁克林。本指南只覆盖布鲁克林，以下是全纽约市都可以使用的服务。",
+  zipInvalid: "请回复 5 位数的邮政编码，或回复“跳过”。",
+  resultsIntro: (n) => `这里有 ${n} 个可以帮助您的地方：`,
+  noResults:
+    "这方面我还没有核实过的服务，我不会乱猜。请拨打 311 寻求免费法律帮助，或回复“菜单”选择其他问题。",
+  resultsFooter: (more) =>
+    `${more ? "回复“更多”查看更多选择。" : ""}回复“准备”了解打电话前要准备什么，“电话”获取电话号码，“菜单”重新开始，或“停止”结束。转介不代表对方一定能接您的案子。`,
+  readyIntro: "打电话前请准备：",
+  readyNote: "这是一般信息，不是法律意见。有什么就带什么。",
+  noMore: "这些是我所有核实过的服务。回复“菜单”重新开始。",
+  call: (lines) => `请直接打给他们：\n${lines}\n如果没人接，请拨打 311 寻求免费法律帮助。`,
+  live: "本试点暂时还没有真人导航员。目前请拨打 311 寻求免费法律帮助。",
+  stopped: "您已退订。随时发送“菜单”可以重新开始。",
+  doneHint: "回复“菜单”重新开始，或回复“停止”结束。",
+  openNowIntro: "现在（纽约时间）：",
+  hoursUnknown: "未公布营业时间，请打电话确认",
+  otherLanguage:
+    "目前本指南提供英文、西班牙文和中文。需要其他语言，请拨打 311 并要求免费口译。",
+  checkedPhone: (d) => `${d} 电话核实`,
+  checkedPage: (d) => `来自官方信息，${d}。尚未电话核实`,
+  checkedOrg: (d) => `${d} 由机构确认`,
+  notAccepting: "目前不接收新客户",
+  waitlist: "新客户需排队等候",
+  agingWarning: "信息可能已过时",
+  hours: "营业时间",
+  callLabel: "电话",
+  source: "来源",
+  helpsWith: "可帮助",
+  who: "服务对象",
+  kinds: { legal_aid: "免费律师", hotline: "市政热线", info_center: "法律信息（不是律师）" },
+};
+
+export const MESSAGES: Record<Lang, Msg> = { en, es, zh };
+
+/** Punctuation that differs by language: Chinese uses full-width marks. */
+export const PUNCT: Record<Lang, { colon: string; list: string; open: string; close: string }> = {
+  en: { colon: ": ", list: "; ", open: "(", close: ")" },
+  es: { colon: ": ", list: "; ", open: "(", close: ")" },
+  zh: { colon: "：", list: "；", open: "（", close: "）" },
+};
+
+/** Locale tags for dates and for speech. */
+export const LOCALES: Record<Lang, string> = { en: "en-US", es: "es-US", zh: "zh-CN" };
 
 export function formatDate(iso: string, lang: Lang): string {
   const d = new Date(`${iso}T00:00:00Z`);
-  return d.toLocaleDateString(lang === "es" ? "es-US" : "en-US", {
+  return d.toLocaleDateString(LOCALES[lang], {
     month: "short",
     day: "numeric",
     year: "numeric",

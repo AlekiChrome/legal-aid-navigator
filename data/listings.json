@@ -8,7 +8,8 @@
     ],
     "summary": {
       "en": "The city's line for free lawyers for tenants facing eviction in Housing Court. Also: (212) 962-4795, or call 311 and ask for the Tenant Helpline.",
-      "es": "La línea de la ciudad para abogados gratis para inquilinos con un caso de desalojo en la Corte de Vivienda. También: (212) 962-4795, o llame al 311 y pida la Línea de Ayuda para Inquilinos."
+      "es": "La línea de la ciudad para abogados gratis para inquilinos con un caso de desalojo en la Corte de Vivienda. También: (212) 962-4795, o llame al 311 y pida la Línea de Ayuda para Inquilinos.",
+      "zh": "纽约市为在住房法庭面临驱逐的租客提供免费律师的热线。也可拨打 (212) 962-4795，或拨打 311 并说“Tenant Helpline”（租客热线）。"
     },
     "helpsWith": {
       "en": [
@@ -20,16 +21,23 @@
         "Casos de desalojo en la Corte de Vivienda",
         "Ver si califica para un abogado gratis",
         "Conectarle con un proveedor de servicios legales para inquilinos"
+      ],
+      "zh": [
+        "住房法庭的驱逐案件",
+        "确认您是否有资格获得免费律师",
+        "为您联系租客法律服务机构"
       ]
     },
     "eligibility": {
       "en": "NYC tenants facing eviction. Free lawyers depend on household income. Immigration status doesn't matter.",
-      "es": "Inquilinos de NYC con un caso de desalojo. El abogado gratis depende de los ingresos del hogar. El estatus migratorio no importa."
+      "es": "Inquilinos de NYC con un caso de desalojo. El abogado gratis depende de los ingresos del hogar. El estatus migratorio no importa.",
+      "zh": "面临驱逐的纽约市租客。能否获得免费律师取决于家庭收入。移民身份不影响。"
     },
     "phone": "(718) 557-1379",
     "hours": {
       "en": "Mon–Fri 9am–5pm",
-      "es": "Lun–vie 9am–5pm"
+      "es": "Lun–vie 9am–5pm",
+      "zh": "周一至周五 上午9点至下午5点"
     },
     "schedule": [
       {
@@ -78,7 +86,8 @@
     ],
     "summary": {
       "en": "Neighborhood-based nonprofit lawyers for low-income Brooklyn tenants.",
-      "es": "Abogados sin fines de lucro del vecindario para inquilinos de bajos ingresos en Brooklyn."
+      "es": "Abogados sin fines de lucro del vecindario para inquilinos de bajos ingresos en Brooklyn.",
+      "zh": "扎根社区的非营利律师，为布鲁克林低收入租客提供服务。"
     },
     "helpsWith": {
       "en": [
@@ -90,17 +99,24 @@
         "Defensa contra desalojos en la Corte de Vivienda",
         "Casos de Derecho a Abogado",
         "Problemas de derechos de inquilinos"
+      ],
+      "zh": [
+        "住房法庭的驱逐辩护",
+        "“律师权利”（Right to Counsel）案件",
+        "租客权益问题"
       ]
     },
     "eligibility": {
       "en": "Low-income Brooklyn residents.",
-      "es": "Residentes de Brooklyn de bajos ingresos."
+      "es": "Residentes de Brooklyn de bajos ingresos.",
+      "zh": "布鲁克林低收入居民。"
     },
     "phone": "(718) 487-2300",
     "address": "260 Broadway, 2nd Floor, Brooklyn, NY 11211",
     "hours": {
       "en": "Mon–Fri 9am–5pm",
-      "es": "Lun–vie 9am–5pm"
+      "es": "Lun–vie 9am–5pm",
+      "zh": "周一至周五 上午9点至下午5点"
     },
     "schedule": [
       {
@@ -159,7 +175,8 @@
     ],
     "summary": {
       "en": "Free civil lawyers for low-income Brooklyn residents, through one citywide hotline.",
-      "es": "Abogados civiles gratis para residentes de Brooklyn de bajos ingresos, a través de una línea para toda la ciudad."
+      "es": "Abogados civiles gratis para residentes de Brooklyn de bajos ingresos, a través de una línea para toda la ciudad.",
+      "zh": "通过全市统一热线，为布鲁克林低收入居民提供免费民事律师。"
     },
     "helpsWith": {
       "en": [
@@ -175,17 +192,26 @@
         "Deudas de consumo",
         "Problemas en el trabajo",
         "Derecho de familia y violencia doméstica"
+      ],
+      "zh": [
+        "住房和驱逐",
+        "政府福利",
+        "消费债务",
+        "工作上的问题",
+        "家庭法和家庭暴力"
       ]
     },
     "eligibility": {
       "en": "Low-income Brooklyn residents. Intake depends on availability.",
-      "es": "Residentes de Brooklyn de bajos ingresos. La admisión depende de la disponibilidad."
+      "es": "Residentes de Brooklyn de bajos ingresos. La admisión depende de la disponibilidad.",
+      "zh": "布鲁克林低收入居民。能否受理取决于名额。"
     },
     "phone": "(917) 661-4500",
     "address": "105 Court Street, 4th Floor, Brooklyn, NY 11201",
     "hours": {
       "en": "Hotline Mon–Fri 9:30am–4pm",
-      "es": "Línea lun–vie 9:30am–4pm"
+      "es": "Línea lun–vie 9:30am–4pm",
+      "zh": "热线 周一至周五 上午9:30至下午4点"
     },
     "schedule": [
       {
@@ -243,7 +269,8 @@
     ],
     "summary": {
       "en": "Free lawyers for Brooklyn families at risk of eviction or foreclosure.",
-      "es": "Abogados gratis para familias de Brooklyn en riesgo de desalojo o ejecución hipotecaria."
+      "es": "Abogados gratis para familias de Brooklyn en riesgo de desalojo o ejecución hipotecaria.",
+      "zh": "为面临驱逐或房屋止赎的布鲁克林家庭提供免费律师。"
     },
     "helpsWith": {
       "en": [
@@ -255,11 +282,17 @@
         "Casos en la Corte de Vivienda y consejos sobre desalojo",
         "Audiencias imparciales de asistencia social y NYCHA cuando su vivienda está en riesgo",
         "Prevención de ejecuciones hipotecarias"
+      ],
+      "zh": [
+        "住房法庭案件和驱逐咨询",
+        "住房受影响时的福利和 NYCHA（公房）公平听证",
+        "防止房屋止赎"
       ]
     },
     "eligibility": {
       "en": "Low-income and working New Yorkers below the NYC self-sufficiency standard. By appointment.",
-      "es": "Neoyorquinos de bajos ingresos y trabajadores por debajo del estándar de autosuficiencia de NYC. Con cita."
+      "es": "Neoyorquinos de bajos ingresos y trabajadores por debajo del estándar de autosuficiencia de NYC. Con cita.",
+      "zh": "收入低于纽约市自给自足标准的低收入和在职纽约人。需预约。"
     },
     "phone": "(718) 287-0010",
     "address": "20 Snyder Avenue, Suite 202, Brooklyn, NY 11226",
@@ -303,7 +336,8 @@
     ],
     "summary": {
       "en": "Free, city-funded immigration legal help in Brooklyn.",
-      "es": "Ayuda legal de inmigración gratis y financiada por la ciudad en Brooklyn."
+      "es": "Ayuda legal de inmigración gratis y financiada por la ciudad en Brooklyn.",
+      "zh": "布鲁克林由市政府资助的免费移民法律帮助。"
     },
     "helpsWith": {
       "en": [
@@ -317,17 +351,25 @@
         "TPS y DACA",
         "Ayuda con formularios y trámites ante USCIS",
         "Representación en entrevistas de asilo y en la corte de inmigración"
+      ],
+      "zh": [
+        "入籍和公民身份",
+        "TPS（临时保护身份）和 DACA",
+        "帮助填写和递交 USCIS 表格",
+        "在庇护面谈和移民法庭上代理"
       ]
     },
     "eligibility": {
       "en": "Low-income New Yorkers. Immigration status doesn't matter.",
-      "es": "Neoyorquinos de bajos ingresos. El estatus migratorio no importa."
+      "es": "Neoyorquinos de bajos ingresos. El estatus migratorio no importa.",
+      "zh": "低收入纽约人。移民身份不影响。"
     },
     "phone": "(718) 940-6311",
     "address": "20 Snyder Avenue, Brooklyn, NY 11226",
     "hours": {
       "en": "Mon–Fri 10am–5pm",
-      "es": "Lun–vie 10am–5pm"
+      "es": "Lun–vie 10am–5pm",
+      "zh": "周一至周五 上午10点至下午5点"
     },
     "schedule": [
       {
@@ -384,7 +426,8 @@
     ],
     "summary": {
       "en": "Free nonprofit lawyers for low-income immigrants in Brooklyn and Queens, of any faith.",
-      "es": "Abogados gratis sin fines de lucro para inmigrantes de bajos ingresos en Brooklyn y Queens, de cualquier religión."
+      "es": "Abogados gratis sin fines de lucro para inmigrantes de bajos ingresos en Brooklyn y Queens, de cualquier religión.",
+      "zh": "为布鲁克林和皇后区的低收入移民提供免费非营利律师，不限宗教信仰。"
     },
     "helpsWith": {
       "en": [
@@ -396,11 +439,17 @@
         "Inmigración: ciudadanía, residencia, peticiones familiares, asilo, DACA",
         "Problemas de vivienda para inquilinos inmigrantes",
         "Derechos de trabajadores inmigrantes"
+      ],
+      "zh": [
+        "移民：入籍、绿卡、亲属移民申请、庇护、DACA",
+        "移民租客的住房问题",
+        "移民劳工权益"
       ]
     },
     "eligibility": {
       "en": "Low-income immigrants living in Brooklyn or Queens, regardless of religion or immigration status.",
-      "es": "Inmigrantes de bajos ingresos que viven en Brooklyn o Queens, sin importar religión ni estatus migratorio."
+      "es": "Inmigrantes de bajos ingresos que viven en Brooklyn o Queens, sin importar religión ni estatus migratorio.",
+      "zh": "住在布鲁克林或皇后区的低收入移民，不论宗教信仰或移民身份。"
     },
     "phone": "(718) 236-3000",
     "address": "191 Joralemon Street, 4th Floor, Brooklyn, NY 11201",
@@ -447,7 +496,8 @@
     ],
     "summary": {
       "en": "The city's free, confidential line for safe immigration legal help. You can also call 311 and say \"Immigration Legal.\"",
-      "es": "La línea gratis y confidencial de la ciudad para ayuda legal de inmigración segura. También puede llamar al 311 y decir \"Immigration Legal\"."
+      "es": "La línea gratis y confidencial de la ciudad para ayuda legal de inmigración segura. También puede llamar al 311 y decir \"Immigration Legal\".",
+      "zh": "纽约市免费、保密的热线，帮您找到安全的移民法律帮助。也可以拨打 311 并说“Immigration Legal”。"
     },
     "helpsWith": {
       "en": [
@@ -459,11 +509,17 @@
         "Respuestas a preguntas sobre políticas de inmigración",
         "Encontrar abogados de inmigración gratis, seguros y financiados por la ciudad cerca de usted",
         "Ayuda en su idioma"
+      ],
+      "zh": [
+        "解答移民政策问题",
+        "帮您找到附近免费、安全、由市政府资助的移民律师",
+        "用您的语言提供帮助"
       ]
     },
     "eligibility": {
       "en": "All New Yorkers. Immigration status doesn't matter. The hotline connects you to help but doesn't make appointments itself.",
-      "es": "Todos los neoyorquinos. El estatus migratorio no importa. La línea le conecta con ayuda pero no hace citas."
+      "es": "Todos los neoyorquinos. El estatus migratorio no importa. La línea le conecta con ayuda pero no hace citas.",
+      "zh": "所有纽约人。移民身份不影响。热线负责为您转介，本身不安排预约。"
     },
     "phone": "(800) 354-0365",
     "schedule": [
@@ -510,7 +566,8 @@
     "openQuestions": [],
     "hours": {
       "en": "Mon–Fri 9am–6pm",
-      "es": "Lun–vie 9am–6pm"
+      "es": "Lun–vie 9am–6pm",
+      "zh": "周一至周五 上午9点至下午6点"
     }
   },
   {
@@ -524,7 +581,8 @@
     ],
     "summary": {
       "en": "Trained neighborhood volunteers, not lawyers, share free legal information and referrals by phone, text or email.",
-      "es": "Voluntarios capacitados del vecindario, no abogados, comparten información legal y referidos gratis por teléfono, texto o correo."
+      "es": "Voluntarios capacitados del vecindario, no abogados, comparten información legal y referidos gratis por teléfono, texto o correo.",
+      "zh": "经过培训的社区志愿者（不是律师）通过电话、短信或电子邮件提供免费法律信息和转介。"
     },
     "helpsWith": {
       "en": [
@@ -536,16 +594,23 @@
         "Información legal sobre vivienda, beneficios y problemas de trabajo",
         "Ayuda para llenar formularios legales",
         "Referidos a abogados gratis"
+      ],
+      "zh": [
+        "住房、福利和工作问题的法律信息",
+        "帮助填写法律表格",
+        "转介免费律师"
       ]
     },
     "eligibility": {
       "en": "Residents of ZIP 11212, or people referred by the Brownsville Neighborhood Health Action Center. Phone, text or email only; no walk-ins.",
-      "es": "Residentes del código postal 11212, o personas referidas por el Brownsville Neighborhood Health Action Center. Solo por teléfono, texto o correo; sin visitas."
+      "es": "Residentes del código postal 11212, o personas referidas por el Brownsville Neighborhood Health Action Center. Solo por teléfono, texto o correo; sin visitas.",
+      "zh": "邮政编码 11212 的居民，或由 Brownsville 社区健康行动中心转介的人。只接受电话、短信或电子邮件，不接待上门。"
     },
     "phone": "(929) 201-3404",
     "hours": {
       "en": "Tue–Thu 9:30am–3:30pm, Fri 9:30am–12:30pm. Call or text.",
-      "es": "Mar–jue 9:30am–3:30pm, vie 9:30am–12:30pm. Llame o envíe texto."
+      "es": "Mar–jue 9:30am–3:30pm, vie 9:30am–12:30pm. Llame o envíe texto.",
+      "zh": "周二至周四 上午9:30至下午3:30，周五 上午9:30至中午12:30。请打电话或发短信。"
     },
     "schedule": [
       {
@@ -601,7 +666,8 @@
     ],
     "summary": {
       "en": "Free civil lawyers for low-income Brooklyn tenants.",
-      "es": "Abogados civiles gratis para inquilinos de Brooklyn de bajos ingresos."
+      "es": "Abogados civiles gratis para inquilinos de Brooklyn de bajos ingresos.",
+      "zh": "为布鲁克林低收入租客提供免费民事律师。"
     },
     "helpsWith": {
       "en": [
@@ -611,17 +677,23 @@
       "es": [
         "Defensa contra desalojos y casos en la Corte de Vivienda",
         "Otros problemas de vivienda para inquilinos"
+      ],
+      "zh": [
+        "驱逐辩护和住房法庭案件",
+        "租客的其他住房问题"
       ]
     },
     "eligibility": {
       "en": "Low-income Brooklyn residents.",
-      "es": "Residentes de Brooklyn de bajos ingresos."
+      "es": "Residentes de Brooklyn de bajos ingresos.",
+      "zh": "布鲁克林低收入居民。"
     },
     "phone": "(718) 722-3100",
     "address": "111 Livingston Street, 7th Floor, Brooklyn, NY 11201",
     "hours": {
       "en": "Mon–Fri 9am–5pm",
-      "es": "Lun–vie 9am–5pm"
+      "es": "Lun–vie 9am–5pm",
+      "zh": "周一至周五 上午9点至下午5点"
     },
     "schedule": [
       {
@@ -672,7 +744,8 @@
     ],
     "summary": {
       "en": "Free lawyers for low-wage and unemployed workers anywhere in NYC. Phone only.",
-      "es": "Abogados gratis para trabajadores de bajos salarios y desempleados en todo NYC. Solo por teléfono."
+      "es": "Abogados gratis para trabajadores de bajos salarios y desempleados en todo NYC. Solo por teléfono.",
+      "zh": "为全纽约市的低薪和失业劳工提供免费律师。只接受电话。"
     },
     "helpsWith": {
       "en": [
@@ -688,16 +761,25 @@
         "Seguro de desempleo",
         "Licencia familiar, médica y por enfermedad",
         "Que le nieguen un trabajo por antecedentes de arresto o condena"
+      ],
+      "zh": [
+        "欠薪和加班费",
+        "工作场所歧视",
+        "失业保险",
+        "家庭假、病假和医疗假",
+        "因逮捕或定罪记录被拒绝雇用"
       ]
     },
     "eligibility": {
       "en": "Low-wage and unemployed workers in NYC.",
-      "es": "Trabajadores de bajos salarios y desempleados en NYC."
+      "es": "Trabajadores de bajos salarios y desempleados en NYC.",
+      "zh": "纽约市的低薪和失业劳工。"
     },
     "phone": "(888) 663-6880",
     "hours": {
       "en": "Mon–Fri 10am–3pm",
-      "es": "Lun–vie 10am–3pm"
+      "es": "Lun–vie 10am–3pm",
+      "zh": "周一至周五 上午10点至下午3点"
     },
     "schedule": [
       {
@@ -750,7 +832,8 @@
     ],
     "summary": {
       "en": "Free help from staff and volunteer lawyers for low-income Brooklyn residents.",
-      "es": "Ayuda gratis de personal y abogados voluntarios para residentes de Brooklyn de bajos ingresos."
+      "es": "Ayuda gratis de personal y abogados voluntarios para residentes de Brooklyn de bajos ingresos.",
+      "zh": "由工作人员和志愿律师为布鲁克林低收入居民提供免费帮助。"
     },
     "helpsWith": {
       "en": [
@@ -762,17 +845,24 @@
         "Deudas de consumo y casos de cobro de deudas",
         "Bancarrota",
         "Ayuda con ejecuciones hipotecarias para dueños de casa"
+      ],
+      "zh": [
+        "消费债务和讨债案件",
+        "破产",
+        "帮助房主应对房屋止赎"
       ]
     },
     "eligibility": {
       "en": "Full-time Brooklyn residents at or below 200% of the federal poverty level. In-person by appointment only.",
-      "es": "Residentes de Brooklyn a tiempo completo con ingresos de hasta el 200% del nivel federal de pobreza. En persona solo con cita."
+      "es": "Residentes de Brooklyn a tiempo completo con ingresos de hasta el 200% del nivel federal de pobreza. En persona solo con cita.",
+      "zh": "收入在联邦贫困线 200% 或以下的布鲁克林全职居民。上门须预约。"
     },
     "phone": "(718) 624-3894",
     "address": "203 Jay Street, Suite 300, Brooklyn, NY 11201",
     "hours": {
       "en": "Intake Mon–Thu 10am–4pm, by phone or online form",
-      "es": "Admisión lun–jue 10am–4pm, por teléfono o formulario en línea"
+      "es": "Admisión lun–jue 10am–4pm, por teléfono o formulario en línea",
+      "zh": "受理时间 周一至周四 上午10点至下午4点，可打电话或填写网上表格"
     },
     "schedule": [
       {

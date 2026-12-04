@@ -4,6 +4,18 @@ import type { IssueArea, Listing, ListingKind } from "./types";
 import type { Lang } from "../i18n/messages";
 
 /** What the website needs to draw a listing card. Safe to send to the browser. */
+/** Language names as listings record them, shown in the reader's language. */
+const LANGUAGE_NAMES: Record<string, Record<Lang, string>> = {
+  "Any language": { en: "Any language", es: "Cualquier idioma", zh: "任何语言" },
+  English: { en: "English", es: "Inglés", zh: "英语" },
+  Spanish: { en: "Spanish", es: "Español", zh: "西班牙语" },
+  Chinese: { en: "Chinese", es: "Chino", zh: "中文" },
+  Mandarin: { en: "Mandarin", es: "Mandarín", zh: "普通话" },
+  Cantonese: { en: "Cantonese", es: "Cantonés", zh: "粤语" },
+  Russian: { en: "Russian", es: "Ruso", zh: "俄语" },
+  "Haitian Creole": { en: "Haitian Creole", es: "Criollo haitiano", zh: "海地克里奥尔语" },
+};
+
 export type PublicListing = {
   id: string;
   name: string;
@@ -39,7 +51,7 @@ export function toPublic(listing: Listing, lang: Lang, now = new Date()): Public
     summary: listing.summary[lang],
     helpsWith: listing.helpsWith[lang],
     eligibility: listing.eligibility?.[lang],
-    languages: listing.languages.map((l) => (lang === "es" && l === "Any language" ? "Cualquier idioma" : l)),
+    languages: listing.languages.map((l) => LANGUAGE_NAMES[l]?.[lang] ?? l),
     phone: listing.phone,
     telHref: `tel:${listing.phone.replace(/[^\d+]/g, "")}`,
     address: listing.address,
