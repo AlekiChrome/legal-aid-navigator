@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { linkPhones, quickReplies, splitReply, webText, type Option } from "@/lib/chat/parse";
+import { Logo } from "./Logo";
 
 type Bubble = { id: number; from: "you" | "app"; text: string; options: Option[] };
 
@@ -105,7 +106,7 @@ export function ChatWidget() {
       {open && (
         <section className="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
           <header className="chat-head">
-            <span className="logo" aria-hidden="true">BK</span>
+            <Logo inverse />
             <span className="chat-title">
               <strong id="chat-title">Ask the guide</strong>
               <small>Not a lawyer · En español también</small>

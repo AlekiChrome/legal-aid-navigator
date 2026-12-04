@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { ChatWidget } from "@/components/ChatWidget";
 import "./globals.css";
+import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "Brooklyn Legal Aid Navigator",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <div className="inner">
             <Link href="/" className="brand" aria-label="Brooklyn Legal Aid Navigator, home">
-              <span className="logo" aria-hidden="true">BK</span>
+              <Logo />
               <span className="brand-name">
                 Legal Aid Navigator
                 <small>Brooklyn · free · not a lawyer</small>

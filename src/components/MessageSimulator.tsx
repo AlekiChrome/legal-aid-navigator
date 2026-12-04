@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Understanding } from "@/lib/ai/understand";
+import { Logo } from "./Logo";
 
 type Bubble = { id: number; from: "you" | "app"; text: string };
 type Labeled = { id: number; text: string; understanding: Understanding | null };
@@ -80,7 +81,7 @@ export function MessageSimulator({ aiOn }: { aiOn: boolean }) {
       <div className="sim-layout">
         <section className="sim-phone" aria-label="Text conversation">
           <header className="sim-top">
-            <span className="logo" aria-hidden="true">BK</span>
+            <Logo />
             <span>
               <strong>Legal Aid Navigator</strong>
               <small>Texting from {from.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")}</small>
