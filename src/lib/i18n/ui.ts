@@ -16,6 +16,9 @@ type Ui = {
   trustNotLawyer: string;
   start: string;
   howTitle: string;
+  topicsTitle: string;
+  topicsNotSure: string;
+  topicsNotSureHint: string;
   howSteps: [string, string][];
   stepOf: (n: number, total: number) => string;
   back: string;
@@ -98,6 +101,9 @@ const en: Ui = {
   trustPrivate: "We don't save your answers",
   trustNotLawyer: "An automated guide, not a lawyer",
   start: "Get started",
+  topicsTitle: "What we can help with",
+  topicsNotSure: "Not sure?",
+  topicsNotSureHint: "Start here and describe it",
   howTitle: "How it works",
   howSteps: [
     ["Tell us what's going on", "Pick your problem. No names, no account."],
@@ -192,6 +198,9 @@ const es: Ui = {
   trustPrivate: "No guardamos sus respuestas",
   trustNotLawyer: "Una guía automática, no un abogado",
   start: "Empezar",
+  topicsTitle: "Con qué podemos ayudar",
+  topicsNotSure: "¿No está seguro/a?",
+  topicsNotSureHint: "Empiece aquí y descríbalo",
   howTitle: "Cómo funciona",
   howSteps: [
     ["Cuéntenos qué pasa", "Elija su problema. Sin nombres, sin cuenta."],

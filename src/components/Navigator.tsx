@@ -8,7 +8,7 @@ import { isBrooklynZip } from "@/lib/directory/zips";
 import type { Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import {
-  AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
+  AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, PinIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
 } from "./Icons";
 import { ListingCard } from "./ListingCard";
 import { PrepPanel } from "./PrepPanel";
@@ -192,10 +192,39 @@ export function Navigator() {
             </aside>
           </div>
         </div>
-        <p className="how-title">{t.howTitle}</p>
+        <h2 className="how-title">{t.topicsTitle}</h2>
+        <div className="topics">
+          {(["housing", "benefits", "work", "debt", "immigration"] as const).map((a) => (
+            <button
+              key={a}
+              type="button"
+              className="topic"
+              data-tone={a}
+              onClick={() => { setIssue(a); setSearchMiss(false); go("safety"); }}
+            >
+              <span className="tile-icon">{ISSUE_ICONS[a]}</span>
+              <span className="topic-text">
+                <strong>{t.issues[a].label}</strong>
+                <span>{t.issues[a].hint}</span>
+              </span>
+            </button>
+          ))}
+          <button type="button" className="topic" onClick={() => { setIssue(undefined); setSearchMiss(false); go("safety"); }}>
+            <span className="tile-icon">{ISSUE_ICONS.other}</span>
+            <span className="topic-text">
+              <strong>{t.topicsNotSure}</strong>
+              <span>{t.topicsNotSureHint}</span>
+            </span>
+          </button>
+        </div>
+        <h2 className="how-title">{t.howTitle}</h2>
         <ol className="how">
-          {t.howSteps.map(([title, body]) => (
-            <li key={title}><strong>{title}</strong><span>{body}</span></li>
+          {t.howSteps.map(([title, body], i) => (
+            <li key={title}>
+              <span className="how-icon" aria-hidden="true">{[<ChatIcon key="c" />, <PinIcon key="p" size={24} />, <PhoneIcon key="ph" size={24} />][i]}</span>
+              <strong>{title}</strong>
+              <span>{body}</span>
+            </li>
           ))}
         </ol>
       </section>
