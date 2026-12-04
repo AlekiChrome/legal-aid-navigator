@@ -2,15 +2,15 @@
 
 A text-first guide that connects Brooklyn residents with free legal aid in their language. Every referral cites its source and shows when it was last checked.
 
-It works over **SMS, WhatsApp and the web**. It asks a few plain questions (language, a safety check, the problem, a ZIP code) and returns 1 to 3 organizations to call. It **never gives legal advice**: every reply comes from reviewed, prewritten text and a verified directory record.
+It works over **SMS, WhatsApp and the web**. It asks a few plain questions (language, a safety check, the problem, a ZIP code) and returns 1 to 3 organizations to call. By text, people can also just describe their problem in their own words. It **never gives legal advice**: every reply comes from reviewed, prewritten text and a verified directory record.
 
 > Status: v1 in development. The seed directory is imported from public sources and is **not yet phone-verified**. Don't point real residents at it until the verification round and content review are done.
 
 ## Why it's built this way
 
-- **Trust over cleverness.** The core is a rules-based conversation over a small, hand-verified directory. No model writes what residents read.
+- **Trust over cleverness.** The core is a rules-based conversation over a small, hand-verified directory. AI helps understand what people write, but no model writes what residents read.
 - **Every answer is cited and dated.** No source, no recommendation. Listings not checked by phone in 90 days are hidden automatically.
-- **Almost no personal data.** Phone numbers are stored only as salted hashes, sessions expire after 24 hours, and message text is never saved.
+- **Almost no personal data.** Phone numbers are stored only as salted hashes, sessions expire after 24 hours, and message text is never saved. Text sent to the AI has phone numbers, emails, ID numbers and street numbers removed first.
 - **Always a path to a person.** Emergency and court-in-2-days paths come first, and every conversation ends with a number to call.
 - **Partners can fix their own listings.** A "Report a problem" link on every listing, and reports of a wrong phone or address pause the listing until it's re-checked.
 
@@ -96,6 +96,30 @@ The people most likely to need free legal aid are also the most likely to be on 
 - A few smaller chips and filters are 40px tall instead of 44px.
 - Listing hours and some details are still English-only.
 
+## AI understanding (text messenger)
+
+People don't text in menu numbers. They write things like "my landlord changed the locks and I'm in Flatbush, 11226" or "me quieren desalojar." The messenger uses AI for one job: **understanding** what someone wrote. It never writes the reply.
+
+```
+incoming text
+  │
+  ├─ 1. Safety rules (plain code)   danger or court soon? send 911 / Right to Counsel first
+  ├─ 2. AI labels                   language, problem area, ZIP, urgency, intent
+  ├─ 3. Conversation rules          choose which reviewed message comes next
+  │
+  └─► reply: prewritten text + checked listings with source and date
+```
+
+- **Labels only.** The model must answer with five labels from fixed lists (language, problem area, ZIP code, urgency and what the person wants). Anything else is thrown away. That also limits prompt injection: the worst a crafted message can do is pick the wrong menu branch.
+- **Safety runs in code first.** Words about danger or a court date today or tomorrow trigger the 911 or Right to Counsel message whether or not the AI is on. The AI can add a warning, never remove one.
+- **Still asks the safety question.** If someone starts with their whole story, the app keeps what they said and asks the safety question once, then goes straight to results.
+- **Follow-ups in plain words.** "Which ones are open now?", "What should I bring?" and "Can I talk to a person?" map to the same reviewed replies as the OPEN, READY and LIVE keywords.
+- **Less data out.** Menu numbers, keywords and bare ZIP codes never reach the AI. Everything else is redacted first (phone numbers, emails, ID and case numbers, street numbers) and cut to 600 characters. STOP only works as a keyword, never as an AI guess.
+- **Falls back to the menus.** With no API key, a slow response (4 seconds) or an answer that doesn't fit, the keyword rules and numbered menus take over, which is how it worked before.
+- **Other languages.** If someone writes in a language the guide doesn't cover yet, it points them to 311's free interpreters.
+
+The code is in `src/lib/ai/understand.ts` (labels and redaction), `src/lib/conversation/safety.ts` (safety rules) and `src/lib/conversation/engine.ts` (how labels choose replies).
+
 ## What's here
 
 | Area | Where |
@@ -111,6 +135,9 @@ The people most likely to need free legal aid are also the most likely to be on 
 | Published limitations | `src/app/limitations/page.tsx` |
 | Partner update links (private, per organization) | `src/app/partner/[id]`, `scripts/partner-links.ts` |
 | "Was this helpful?" (anonymous counts) | `src/components/Feedback.tsx`, `src/lib/store/feedback.ts` |
+| AI understanding (labels only) and redaction | `src/lib/ai/understand.ts` |
+| Safety rules that run before the AI | `src/lib/conversation/safety.ts` |
+| Message simulator (local only) | `src/app/dev/messages`, `src/components/MessageSimulator.tsx` |
 | Read aloud and voice choice | `src/components/ReadAloud.tsx`, `src/lib/i18n/voices.ts` |
 
 ## Run it locally
@@ -125,7 +152,9 @@ npm test                     # engine, freshness, classifier, security, data
 npm run check:freshness      # listings due for a phone check
 ```
 
-Try the SMS flow without Twilio:
+Try the text messenger without Twilio: open **http://localhost:3000/dev/messages** and text it like a resident would. The side panel shows what the AI understood for each message. The page only exists in development. Add `ANTHROPIC_API_KEY` to `.env.local` to turn AI understanding on.
+
+Or from a terminal:
 
 ```bash
 curl -X POST localhost:3000/api/sms -d "From=%2B17185550100" --data-urlencode "Body=HOLA"
@@ -145,6 +174,8 @@ curl -X POST localhost:3000/api/sms -d "From=%2B17185550100" --data-urlencode "B
 - [ ] Translate listing hours and other fields that are still English-only
 - [ ] Opt-in follow-up text ("Did you reach someone?") to measure connections
 - [ ] Live navigator and partner callback queue
+- [ ] Use an AI provider account with zero data retention, and name the provider on the Limits page
+- [ ] Build a test set of real (anonymized) resident messages with partners and check the AI labels against it before launch
 - [ ] Get an opinion from partner counsel on New York's pending chatbot bill (S7263) and unauthorized-practice rules
 
 ## Plan

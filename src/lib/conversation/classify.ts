@@ -3,9 +3,9 @@ import type { IssueArea } from "../directory/types";
 /**
  * Maps a resident's free text to an issue area using keyword rules.
  * Deliberately simple and auditable: the output only chooses which menu
- * branch to follow, and is never shown to the resident. A small model can be
- * swapped in behind the same signature later if partners find the rules miss
- * too often, but its output must stay a category, never a reply.
+ * branch to follow, and is never shown to the resident. When AI understanding
+ * is on (src/lib/ai/understand.ts) its labels are used first and these rules
+ * are the fallback. Either way the output stays a category, never a reply.
  */
 const KEYWORDS: Record<IssueArea, string[]> = {
   housing: [

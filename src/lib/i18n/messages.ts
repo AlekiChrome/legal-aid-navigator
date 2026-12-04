@@ -35,6 +35,9 @@ type Msg = {
   live: string;
   stopped: string;
   doneHint: string;
+  openNowIntro: string;
+  hoursUnknown: string;
+  otherLanguage: string;
   checkedPhone: (date: string) => string;
   checkedPage: (date: string) => string;
   checkedOrg: (date: string) => string;
@@ -79,6 +82,10 @@ const en: Msg = {
   live: "Live navigators aren't available yet in this pilot. For now, call 311 and ask for free legal help.",
   stopped: "You're unsubscribed. Text MENU anytime to start again.",
   doneHint: "Reply MENU to start over, or STOP to end.",
+  openNowIntro: "Right now (New York time):",
+  hoursUnknown: "hours not listed, call to check",
+  otherLanguage:
+    "Right now this guide works in English and Spanish. For help in another language, call 311 and ask for an interpreter. It's free.",
   checkedPhone: (d) => `Phone-checked ${d}`,
   checkedPage: (d) => `From official listing, ${d}. Not yet phone-checked`,
   checkedOrg: (d) => `Confirmed by the organization ${d}`,
@@ -122,6 +129,10 @@ const es: Msg = {
   live: "Todavía no hay navegadores en vivo en este piloto. Por ahora, llame al 311 y pida ayuda legal gratis.",
   stopped: "Se canceló su suscripción. Envíe MENU cuando quiera para empezar de nuevo.",
   doneHint: "Responda MENU para empezar de nuevo, o PARAR para terminar.",
+  openNowIntro: "Ahora mismo (hora de Nueva York):",
+  hoursUnknown: "horario no publicado, llame para confirmar",
+  otherLanguage:
+    "Por ahora esta guía funciona en inglés y español. Para ayuda en otro idioma, llame al 311 y pida un intérprete. Es gratis.",
   checkedPhone: (d) => `Verificado por teléfono ${d}`,
   checkedPage: (d) => `Del listado oficial, ${d}. Aún no verificado por teléfono`,
   checkedOrg: (d) => `Confirmado por la organización ${d}`,

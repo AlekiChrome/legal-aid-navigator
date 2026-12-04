@@ -1,16 +1,13 @@
-import { respond, INITIAL_STATE } from "@/lib/conversation/engine";
-import { showUnverified } from "@/lib/config";
-import { liveListings } from "@/lib/directory/live";
-import { hashIdentifier } from "@/lib/security/hash";
+import { handleMessage } from "@/lib/conversation/handle";
 import { isValidTwilioSignature, toTwiml } from "@/lib/security/twilio";
-import { sessions } from "@/lib/store/sessions";
 
 export const runtime = "nodejs";
 
 /**
  * Twilio webhook for both SMS and WhatsApp (WhatsApp senders arrive as
  * "whatsapp:+1..."). Replies with TwiML. Message text is used for this turn
- * only and never written anywhere.
+ * only and never written anywhere. If the AI is on, a redacted copy of the
+ * text is sent to it for labels only (see src/lib/ai/understand.ts).
  */
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -32,12 +29,6 @@ export async function POST(request: Request) {
   const from = params.From;
   if (!from) return new Response("Missing sender", { status: 400 });
 
-  const key = hashIdentifier(from);
-  const state = (await sessions.get(key)) ?? INITIAL_STATE;
-  const turn = respond(state, params.Body ?? "", { showUnverified: showUnverified(), listings: await liveListings() });
-
-  if (turn.state.step === "stopped") await sessions.delete(key);
-  else await sessions.set(key, turn.state);
-
+  const turn = await handleMessage(from, params.Body ?? "");
   return new Response(toTwiml(turn.replies), { headers: { "Content-Type": "text/xml; charset=utf-8" } });
 }

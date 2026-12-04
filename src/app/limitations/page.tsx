@@ -14,6 +14,11 @@ export default function LimitationsPage() {
         <li>Free legal aid has limited space. A referral is not a promise that an organization can take your case.</li>
         <li>Organizations set their own income and eligibility rules. We show what they told us.</li>
         <li>Text messages and WhatsApp aren&apos;t fully private. Your phone company and the messaging services can see them.</li>
+        <li>
+          When you text in your own words, an AI service reads a copy with phone numbers, emails, ID numbers and street
+          numbers removed, only to sort it into a topic. It never writes the replies, and it can misread a message. If it
+          does, reply MENU to pick from the list.
+        </li>
         <li>Translations are reviewed by community members and may be imperfect. Tell us if something reads wrong.</li>
         <li>It doesn&apos;t work without a phone or internet. Partner offices and libraries remain the offline path.</li>
       </ul>
