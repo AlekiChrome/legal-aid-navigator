@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:freshness": "tsx scripts/check-freshness.ts"
+    "check:freshness": "tsx scripts/check-freshness.ts",
+    "partner:links": "tsx scripts/partner-links.ts"
   },
   "dependencies": {
     "next": "^16.5.0",

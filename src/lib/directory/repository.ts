@@ -29,6 +29,8 @@ export function search(listings: Listing[], opts: SearchOptions): Listing[] {
     .sort(
       (a, b) =>
         FRESH_RANK[freshness(a, now)] - FRESH_RANK[freshness(b, now)] ||
+        // Places that told us they aren't taking new clients go last, still shown with that warning.
+        Number(a.acceptingClients === "no") - Number(b.acceptingClients === "no") ||
         // A listing's issueAreas are in order of focus, so places whose main work is this problem come first.
         a.issueAreas.indexOf(opts.issue) - b.issueAreas.indexOf(opts.issue) ||
         KIND_RANK[a.kind] - KIND_RANK[b.kind] ||

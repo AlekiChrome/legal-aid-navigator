@@ -54,6 +54,15 @@ type Ui = {
   source: string;
   phoneChecked: (date: string) => string;
   notPhoneChecked: (date: string) => string;
+  orgConfirmed: (date: string) => string;
+  notAccepting: string;
+  waitlist: string;
+  feedbackQ: string;
+  yes: string;
+  no: string;
+  feedbackWhy: string;
+  reasons: Record<"wrong_number" | "no_answer" | "couldnt_help" | "other", string>;
+  feedbackThanks: string;
   mayBeOld: string;
   hours: string;
   showMore: string;
@@ -139,6 +148,15 @@ const en: Ui = {
   source: "Source",
   phoneChecked: (d) => `Phone-checked ${d}`,
   notPhoneChecked: (d) => `From official listing ${d} · not yet phone-checked`,
+  orgConfirmed: (d) => `Confirmed by the organization ${d}`,
+  notAccepting: "Not taking new clients right now",
+  waitlist: "Waitlist for new clients",
+  feedbackQ: "Was this helpful?",
+  yes: "Yes",
+  no: "No",
+  feedbackWhy: "What went wrong?",
+  reasons: { wrong_number: "Wrong number", no_answer: "Couldn't get through", couldnt_help: "They couldn't help", other: "Something else" },
+  feedbackThanks: "Thank you. This helps keep the list accurate. Nothing about you is saved.",
   mayBeOld: "May be out of date",
   hours: "Hours",
   showMore: "Show more places",
@@ -224,6 +242,15 @@ const es: Ui = {
   source: "Fuente",
   phoneChecked: (d) => `Verificado por teléfono ${d}`,
   notPhoneChecked: (d) => `Del listado oficial ${d} · aún no verificado por teléfono`,
+  orgConfirmed: (d) => `Confirmado por la organización ${d}`,
+  notAccepting: "No acepta clientes nuevos por ahora",
+  waitlist: "Lista de espera para clientes nuevos",
+  feedbackQ: "¿Le fue útil?",
+  yes: "Sí",
+  no: "No",
+  feedbackWhy: "¿Qué pasó?",
+  reasons: { wrong_number: "Número equivocado", no_answer: "No pude comunicarme", couldnt_help: "No pudieron ayudar", other: "Otra cosa" },
+  feedbackThanks: "Gracias. Esto ayuda a mantener la lista correcta. No se guarda nada sobre usted.",
   mayBeOld: "Puede estar desactualizado",
   hours: "Horario",
   showMore: "Ver más lugares",

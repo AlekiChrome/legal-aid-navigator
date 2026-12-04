@@ -37,6 +37,9 @@ type Msg = {
   doneHint: string;
   checkedPhone: (date: string) => string;
   checkedPage: (date: string) => string;
+  checkedOrg: (date: string) => string;
+  notAccepting: string;
+  waitlist: string;
   agingWarning: string;
   hours: string;
   callLabel: string;
@@ -78,6 +81,9 @@ const en: Msg = {
   doneHint: "Reply MENU to start over, or STOP to end.",
   checkedPhone: (d) => `Phone-checked ${d}`,
   checkedPage: (d) => `From official listing, ${d}. Not yet phone-checked`,
+  checkedOrg: (d) => `Confirmed by the organization ${d}`,
+  notAccepting: "Not taking new clients right now",
+  waitlist: "Waitlist for new clients",
   agingWarning: "May be out of date",
   hours: "Hours",
   callLabel: "Call",
@@ -118,6 +124,9 @@ const es: Msg = {
   doneHint: "Responda MENU para empezar de nuevo, o PARAR para terminar.",
   checkedPhone: (d) => `Verificado por teléfono ${d}`,
   checkedPage: (d) => `Del listado oficial, ${d}. Aún no verificado por teléfono`,
+  checkedOrg: (d) => `Confirmado por la organización ${d}`,
+  notAccepting: "No acepta clientes nuevos por ahora",
+  waitlist: "Lista de espera para clientes nuevos",
   agingWarning: "Puede estar desactualizado",
   hours: "Horario",
   callLabel: "Llame",

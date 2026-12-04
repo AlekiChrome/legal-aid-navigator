@@ -22,7 +22,9 @@ export type PublicListing = {
   issueAreas: IssueArea[];
   status: Exclude<Freshness, "paused">;
   checkedOn?: string;
-  checkedByPhone: boolean;
+  /** Who did the last human check: a phone call by a verifier, or the organization itself. */
+  checkedBy?: "phone" | "organization";
+  acceptingClients?: "yes" | "no" | "waitlist";
   sources: { label: string; url: string; host: string }[];
 };
 
@@ -52,7 +54,8 @@ export function toPublic(listing: Listing, lang: Lang, now = new Date()): Public
     issueAreas: listing.issueAreas,
     status: status === "paused" ? "unverified" : status,
     checkedOn: check?.date,
-    checkedByPhone: Boolean(human),
+    checkedBy: human ? (human.method === "partner_form" ? "organization" : "phone") : undefined,
+    acceptingClients: listing.acceptingClients,
     sources: listing.sources.map((s) => ({ ...s, host: new URL(s.url).hostname.replace(/^www\./, "") })),
   };
 }

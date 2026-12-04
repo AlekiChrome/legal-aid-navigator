@@ -3,12 +3,13 @@ import { formatDate, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import { CheckIcon, ExternalIcon, PhoneIcon, PinIcon } from "./Icons";
 import { speakablePhone } from "@/lib/i18n/speech";
+import { Feedback } from "./Feedback";
 import { ReadAloud } from "./ReadAloud";
 
-type Props = { listing: PublicListing; lang: Lang; reportHref?: string; headingLevel?: "h2" | "h3" };
+type Props = { listing: PublicListing; lang: Lang; reportHref?: string; headingLevel?: "h2" | "h3"; showFeedback?: boolean };
 
 /** One organization: what they do, how to reach them, and why you can trust the details. */
-export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" }: Props) {
+export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3", showFeedback = false }: Props) {
   const t = UI[lang];
   const Heading = headingLevel;
   const date = l.checkedOn ? formatDate(l.checkedOn, lang) : undefined;
@@ -64,9 +65,11 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" 
         )}
         {date && l.status === "fresh" && (
           <li className="chip ok">
-            <CheckIcon /> {t.phoneChecked(date)}
+            <CheckIcon /> {l.checkedBy === "organization" ? t.orgConfirmed(date) : t.phoneChecked(date)}
           </li>
         )}
+        {l.acceptingClients === "no" && <li className="chip warn">{t.notAccepting}</li>}
+        {l.acceptingClients === "waitlist" && <li className="chip warn">{t.waitlist}</li>}
         {date && l.status === "aging" && <li className="chip warn">{t.mayBeOld}</li>}
         {date && l.status === "unverified" && <li className="chip warn">{t.notPhoneChecked(date)}</li>}
         {l.sources.slice(0, 1).map((s) => (
@@ -88,6 +91,7 @@ export function ListingCard({ listing: l, lang, reportHref, headingLevel = "h3" 
           </a>
         )}
       </div>
+      {showFeedback && <Feedback listingId={l.id} lang={lang} />}
       {reportHref && (
         <a className="report-link" href={reportHref}>
           {t.reportProblem}

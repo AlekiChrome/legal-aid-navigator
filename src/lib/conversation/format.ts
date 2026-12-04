@@ -27,9 +27,11 @@ export function formatListing(listing: Listing, lang: Lang, n: number, now?: Dat
   lines.push(`${m.source}: ${hostOf(listing.sources[0].url)}`);
   if (check) {
     const date = formatDate(check.date, lang);
-    lines.push(human ? m.checkedPhone(date) : m.checkedPage(date));
+    lines.push(!human ? m.checkedPage(date) : human.method === "partner_form" ? m.checkedOrg(date) : m.checkedPhone(date));
   }
   if (status === "aging") lines.push(`(${m.agingWarning})`);
+  if (listing.acceptingClients === "no") lines.push(`(${m.notAccepting})`);
+  if (listing.acceptingClients === "waitlist") lines.push(`(${m.waitlist})`);
   return lines.join("\n");
 }
 

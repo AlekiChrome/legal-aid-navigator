@@ -11,6 +11,24 @@ A listing is only as good as its last check. These rules are enforced in `src/li
 
 Imports from official pages and directories (`official_page`, `directory_import`) are recorded and cited, but they never count as verified on their own.
 
+## Partner update links
+
+Each organization gets a private link to confirm or fix its own listing. Run `BASE_URL=https://your-site npm run partner:links` (with the same `PARTNER_LINK_SECRET` the site uses) and email each link to that organization's intake staff, ideally monthly.
+
+The page shows the listing exactly as residents see it, plus anonymous "Was this helpful?" counts from the last 90 days.
+
+| Partner chooses | Effect |
+| --- | --- |
+| "Yes, everything is correct" | Recorded as a `partner_form` check; residents see "Confirmed by the organization <date>" |
+| "Something needs to change" | Each change goes to the data steward as a correction; a changed phone or address pauses the listing until updated |
+| Taking new clients: no / waitlist | Residents see a note on the card; "no" moves it to the bottom of results |
+
+Links can't be guessed and only open their own listing. Rotating `PARTNER_LINK_SECRET` retires every link at once. The page asks for a role, never a name.
+
+## "Was this helpful?"
+
+Each result card asks residents one question. Only the listing, yes/no, an optional reason (wrong number, couldn't get through, couldn't help, other) and the day are stored. A "no" never hides a listing by itself, so nobody can remove a listing by tapping; repeated "wrong number" answers are a signal for the steward to call.
+
 ## Monthly phone check
 
 Run `npm run check:freshness` to list every listing due in the next 7 days, with any open questions. For each one:

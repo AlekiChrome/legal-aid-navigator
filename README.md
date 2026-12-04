@@ -27,6 +27,8 @@ It works over **SMS, WhatsApp and the web**. It asks a few plain questions (lang
 | Public directory with sources and dates | `src/app/directory/page.tsx` |
 | Corrections from partners and residents | `src/app/report/[id]`, `src/app/api/corrections` |
 | Published limitations | `src/app/limitations/page.tsx` |
+| Partner update links (private, per organization) | `src/app/partner/[id]`, `scripts/partner-links.ts` |
+| "Was this helpful?" (anonymous counts) | `src/components/Feedback.tsx`, `src/lib/store/feedback.ts` |
 
 ## Run it locally
 

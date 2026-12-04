@@ -340,7 +340,7 @@ export function Navigator() {
                   <p className="small">{t.referralNote} {t.hoursNote}</p>
                   <div className="results">
                     {results.slice(0, shown).map((l) => (
-                      <ListingCard key={l.id} listing={l} lang={lang} headingLevel="h2" reportHref={`/report/${l.id}`} />
+                      <ListingCard key={l.id} listing={l} lang={lang} headingLevel="h2" reportHref={`/report/${l.id}`} showFeedback />
                     ))}
                   </div>
                   {shown < results.length && (

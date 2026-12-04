@@ -53,6 +53,8 @@ export const ListingSchema = z
     verifications: z.array(VerificationSchema),
     /** A partner or steward can pause a listing while a reported problem is checked. */
     paused: z.boolean().default(false),
+    /** From the organization's latest update: whether they're taking new clients. Unset means unknown. */
+    acceptingClients: z.enum(["yes", "no", "waitlist"]).optional(),
     openQuestions: z.array(z.string()).default([]),
   })
   .refine((l) => l.helpsWith.en.length === l.helpsWith.es.length, {

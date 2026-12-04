@@ -219,3 +219,35 @@ select { width: 100%; font: 17px var(--body); color: var(--ink); background: var
 .prep-sources { list-style: none; padding: 0; margin: 0; font-size: 15px; }
 .prep-sources li { margin: 4px 0; }
 .prep .read-aloud { margin-top: 10px; }
+
+/* Was this helpful? */
+.feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.feedback-q { font: 600 15px var(--head); }
+.feedback-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback-opts button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 600 15px var(--head); cursor: pointer; }
+.feedback-opts button:hover { border-color: var(--brand); }
+
+/* Partner update page */
+.partner-grid { display: grid; gap: 20px; align-items: start; }
+.partner-form { display: grid; gap: 8px; }
+.partner-form fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+.partner-form legend { font: 800 19px var(--head); margin-bottom: 12px; padding: 0; }
+.fb-summary { margin-top: 16px; }
+.fb-summary ul { margin: 6px 0; padding-left: 20px; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-card .choice { display: flex; flex-direction: column; gap: 2px; padding: 14px; margin: 0; border: 2px solid var(--line); border-radius: 14px; cursor: pointer; }
+.choice.on { border-color: var(--brand); background: #f3f9f6; }
+.choice input, .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice:focus-within, .seg label:focus-within { outline: 3px solid #e0912f; outline-offset: 2px; }
+.choice-label { font: 700 16px var(--head); }
+.check-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.check-row:first-of-type { border-top: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-card .seg label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin: 0; border-radius: 999px; border: 2px solid var(--line); font: 600 15px var(--head); cursor: pointer; position: relative; }
+.form-card .seg label.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sub-label { display: block; font: 700 15px var(--head); margin: 12px 0 6px; }
+.result { font-size: 18px; margin: 0 0 6px; padding: 14px 16px; border-radius: 14px; background: var(--sunk); }
+.result.ok { background: var(--brand-tint); color: var(--brand-strong); }
+.result.warn { background: var(--warn-bg); color: var(--warn-ink); }
+@media (min-width: 900px) { .partner-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .choice-grid { grid-template-columns: minmax(0, 1fr); } }
