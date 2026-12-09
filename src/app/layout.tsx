@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Find free legal help in Brooklyn, in your language. Every listing shows its source and when it was last checked.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fbf8f3" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fbf6ef" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
