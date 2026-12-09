@@ -5,7 +5,7 @@ import { classifyIssue } from "@/lib/conversation/classify";
 import type { PublicListing } from "@/lib/directory/present";
 import type { IssueArea } from "@/lib/directory/types";
 import { isBrooklynZip } from "@/lib/directory/zips";
-import { LANGS, type Lang } from "@/lib/i18n/messages";
+import { formatDate, LANGS, type Lang } from "@/lib/i18n/messages";
 import { UI } from "@/lib/i18n/ui";
 import {
   AlertIcon, ArrowLeftIcon, BriefcaseIcon, ChatIcon, CheckIcon, GlobeIcon, HomeIcon, PhoneIcon, PinIcon, ReceiptIcon, ShieldIcon, WalletIcon, XIcon,
@@ -13,6 +13,7 @@ import {
 import { ListingCard } from "./ListingCard";
 import { PrepPanel } from "./PrepPanel";
 import { HeroVideo } from "./HeroVideo";
+import { ShareBar } from "./ShareBar";
 
 type Step = "welcome" | "safety" | "danger" | "court" | "issue" | "outOfScope" | "zip" | "results";
 
@@ -43,6 +44,8 @@ export function Navigator() {
   const [zipError, setZipError] = useState("");
   const [results, setResults] = useState<PublicListing[] | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const [openOnly, setOpenOnly] = useState(false);
+  const [kindFilter, setKindFilter] = useState<"all" | "lawyers" | "info">("all");
   const [loadError, setLoadError] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [searchMiss, setSearchMiss] = useState(false);
@@ -127,6 +130,8 @@ export function Navigator() {
     setResults(null);
     setLoadError(false);
     setShown(PAGE);
+    setOpenOnly(false);
+    setKindFilter("all");
     go("results");
     const params = new URLSearchParams({ issue: issue!, lang });
     if (useZip) params.set("zip", clean);
@@ -139,6 +144,15 @@ export function Navigator() {
       setLoadError(true);
     }
   }
+
+  const lawyerCount = results?.filter((l) => l.kind === "legal_aid").length ?? 0;
+  const openCount = results?.filter((l) => l.openNow?.open).length ?? 0;
+  const hasHours = Boolean(results?.some((l) => l.openNow));
+  const visible = (results ?? []).filter(
+    (l) =>
+      (!openOnly || l.openNow?.open) &&
+      (kindFilter === "all" || (kindFilter === "lawyers" ? l.kind === "legal_aid" : l.kind !== "legal_aid")),
+  );
 
   const progress = PROGRESS[step];
   const langToggle = (
@@ -379,15 +393,51 @@ export function Navigator() {
               ) : (
                 <>
                   <PrepPanel issue={issue} lang={lang} />
-                  <p className="small">{t.referralNote} {t.hoursNote}</p>
-                  <div className="results">
-                    {results.slice(0, shown).map((l) => (
-                      <ListingCard key={l.id} listing={l} lang={lang} headingLevel="h2" reportHref={`/report/${l.id}`} showFeedback />
-                    ))}
+                  <div className="result-filters" role="group" aria-label={t.resultsFilterLabel}>
+                    {hasHours && (
+                      <button type="button" className="filter-chip" aria-pressed={openOnly} onClick={() => { setOpenOnly((v) => !v); setShown(PAGE); }}>
+                        <span className="dot" aria-hidden="true" /> {t.filterOpenNow} <span className="count">{openCount}</span>
+                      </button>
+                    )}
+                    {lawyerCount > 0 && lawyerCount < results.length && (
+                      <>
+                        <button type="button" className="filter-chip" aria-pressed={kindFilter === "lawyers"} onClick={() => { setKindFilter((k) => (k === "lawyers" ? "all" : "lawyers")); setShown(PAGE); }}>
+                          {t.filterLawyers} <span className="count">{lawyerCount}</span>
+                        </button>
+                        <button type="button" className="filter-chip" aria-pressed={kindFilter === "info"} onClick={() => { setKindFilter((k) => (k === "info" ? "all" : "info")); setShown(PAGE); }}>
+                          {t.filterInfo} <span className="count">{results.length - lawyerCount}</span>
+                        </button>
+                      </>
+                    )}
                   </div>
-                  {shown < results.length && (
+                  <p className="small">{t.referralNote} {t.hoursNote}</p>
+                  {visible.length === 0 ? (
+                    <div className="panel">
+                      <p>{t.filterNone}</p>
+                      <button type="button" className="btn soft" onClick={() => { setOpenOnly(false); setKindFilter("all"); }}>{t.clearFilters}</button>
+                    </div>
+                  ) : (
+                    <div className="results">
+                      {visible.slice(0, shown).map((l) => (
+                        <ListingCard key={l.id} listing={l} lang={lang} headingLevel="h2" reportHref={`/report/${l.id}`} showFeedback />
+                      ))}
+                    </div>
+                  )}
+                  {shown < visible.length && (
                     <button type="button" className="btn soft big" onClick={() => setShown((n) => n + PAGE)}>{t.showMore}</button>
                   )}
+                  {visible.length > 0 && <ShareBar listings={visible} issueLabel={t.issues[issue].label} lang={lang} />}
+                  <ol className="print-list" aria-hidden="true">
+                    {visible.map((l) => (
+                      <li key={l.id}>
+                        <strong>{l.name}</strong> · {l.phone}
+                        {l.hours && <> · {l.hours}</>}
+                        {l.address && <><br />{l.address}</>}
+                        <br />{l.summary}
+                        {l.checkedOn && l.sources[0] && <><br /><small>{t.checkedFrom(l.sources[0].host, formatDate(l.checkedOn, lang))}</small></>}
+                      </li>
+                    ))}
+                  </ol>
                 </>
               )}
               <p className="need-person">{t.needPerson}</p>

@@ -88,6 +88,23 @@ type Ui = {
   readAloud: string;
   stopReading: string;
   hoursNote: string;
+  moreDetails: string;
+  moreHelps: (n: number) => string;
+  checkedFrom: (host: string, date: string) => string;
+  unverifiedExplain: (date: string) => string;
+  resultsFilterLabel: string;
+  filterOpenNow: string;
+  filterLawyers: string;
+  filterInfo: string;
+  filterNone: string;
+  clearFilters: string;
+  shareTitle: (issue: string) => string;
+  shareBtn: string;
+  textMe: string;
+  printBtn: string;
+  copied: string;
+  shareNote: string;
+  shareFooter: string;
 };
 
 const en: Ui = {
@@ -184,6 +201,23 @@ const en: Ui = {
   readAloud: "Read aloud",
   stopReading: "Stop reading",
   hoursNote: "Based on regular hours. Holidays may differ.",
+  moreDetails: "More details",
+  moreHelps: (n) => `+${n} more`,
+  checkedFrom: (host, date) => `${host} · checked ${date}`,
+  unverifiedExplain: (date) => `Taken from the organization's official page on ${date}. Not phone-checked yet.`,
+  resultsFilterLabel: "Filter results",
+  filterOpenNow: "Open now",
+  filterLawyers: "Free lawyers",
+  filterInfo: "Hotlines & info",
+  filterNone: "Nothing matches these filters right now.",
+  clearFilters: "Show all",
+  shareTitle: (issue) => `Free legal help in Brooklyn: ${issue}`,
+  shareBtn: "Share",
+  textMe: "Text it to me",
+  printBtn: "Print",
+  copied: "Copied. Paste it anywhere.",
+  shareNote: "Save this list for later. Nothing is saved on our side.",
+  shareFooter: "Not legal advice. In danger? Call 911. City help: 311.",
 };
 
 const es: Ui = {
@@ -280,6 +314,23 @@ const es: Ui = {
   readAloud: "Leer en voz alta",
   stopReading: "Dejar de leer",
   hoursNote: "Según el horario regular. Los días feriados pueden ser diferentes.",
+  moreDetails: "Más detalles",
+  moreHelps: (n) => `+${n} más`,
+  checkedFrom: (host, date) => `${host} · revisado ${date}`,
+  unverifiedExplain: (date) => `Tomado de la página oficial de la organización el ${date}. Aún no verificado por teléfono.`,
+  resultsFilterLabel: "Filtrar resultados",
+  filterOpenNow: "Abierto ahora",
+  filterLawyers: "Abogados gratis",
+  filterInfo: "Líneas y orientación",
+  filterNone: "Nada coincide con estos filtros ahora mismo.",
+  clearFilters: "Ver todo",
+  shareTitle: (issue) => `Ayuda legal gratis en Brooklyn: ${issue}`,
+  shareBtn: "Compartir",
+  textMe: "Enviármelo por texto",
+  printBtn: "Imprimir",
+  copied: "Copiado. Péguelo donde quiera.",
+  shareNote: "Guarde esta lista para después. Nosotros no guardamos nada.",
+  shareFooter: "No es consejo legal. ¿En peligro? Llame al 911. Ayuda de la ciudad: 311.",
 };
 
 /** Simplified Chinese. Drafted for review: see docs/CONTENT_REVIEW.md. */
@@ -377,6 +428,23 @@ const zh: Ui = {
   readAloud: "朗读",
   stopReading: "停止朗读",
   hoursNote: "按平常营业时间计算。节假日可能不同。",
+  moreDetails: "更多详情",
+  moreHelps: (n) => `还有 ${n} 项`,
+  checkedFrom: (host, date) => `${host} · ${date} 核对`,
+  unverifiedExplain: (date) => `${date} 取自该机构官方网站。尚未电话核实。`,
+  resultsFilterLabel: "筛选结果",
+  filterOpenNow: "营业中",
+  filterLawyers: "免费律师",
+  filterInfo: "热线和信息",
+  filterNone: "目前没有符合筛选条件的结果。",
+  clearFilters: "显示全部",
+  shareTitle: (issue) => `布鲁克林免费法律帮助：${issue}`,
+  shareBtn: "分享",
+  textMe: "发短信给自己",
+  printBtn: "打印",
+  copied: "已复制，可以粘贴到任何地方。",
+  shareNote: "保存这个列表以后用。我们不会保存任何内容。",
+  shareFooter: "这不是法律意见。有危险请拨打 911。市政帮助：311。",
 };
 
 export const UI: Record<Lang, Ui> = { en, es, zh };
