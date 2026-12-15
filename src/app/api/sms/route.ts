@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       return new Response("Forbidden", { status: 403 });
     }
   } else if (process.env.NODE_ENV === "production") {
-    return new Response("Webhook not configured", { status: 500 });
+    return new Response("Text messaging isn't set up yet", { status: 503 });
   }
 
   const from = params.From;

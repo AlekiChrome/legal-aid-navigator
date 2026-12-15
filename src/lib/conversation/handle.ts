@@ -2,6 +2,7 @@ import { createUnderstand, type Understanding, type UnderstandFn } from "../ai/u
 import { showUnverified } from "../config";
 import { liveListings } from "../directory/live";
 import { hashIdentifier } from "../security/hash";
+import { allowAiCall } from "../security/rateLimit";
 import { sessions } from "../store/sessions";
 import { INITIAL_STATE, respond, type State } from "./engine";
 
@@ -33,7 +34,7 @@ export async function handleMessage(
 ): Promise<Handled> {
   const key = hashIdentifier(from);
   const state = (await sessions.get(key)) ?? INITIAL_STATE;
-  const understanding = needsUnderstanding(body) ? await understand(body) : null;
+  const understanding = needsUnderstanding(body) && (await allowAiCall()) ? await understand(body) : null;
 
   const turn = respond(state, body, {
     showUnverified: showUnverified(),

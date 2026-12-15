@@ -38,11 +38,11 @@ describe("web wording", () => {
 });
 
 describe("rate limit", () => {
-  it("allows a normal conversation and stops floods", () => {
+  it("allows a normal conversation and stops floods", async () => {
     const now = 1_000;
-    for (let i = 0; i < 3; i++) expect(allowMessage("visitor", now, 3)).toBe(true);
-    expect(allowMessage("visitor", now, 3)).toBe(false);
-    expect(allowMessage("visitor", now + 11 * 60 * 1000, 3)).toBe(true);
+    for (let i = 0; i < 3; i++) expect(await allowMessage("visitor", now, 3, null)).toBe(true);
+    expect(await allowMessage("visitor", now, 3, null)).toBe(false);
+    expect(await allowMessage("visitor", now + 11 * 60 * 1000, 3, null)).toBe(true);
   });
 });
 

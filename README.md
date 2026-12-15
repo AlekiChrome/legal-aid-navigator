@@ -140,6 +140,8 @@ The code is in `src/lib/ai/understand.ts` (labels and redaction), `src/lib/conve
 | AI understanding (labels only) and redaction | `src/lib/ai/understand.ts` |
 | Safety rules that run before the AI | `src/lib/conversation/safety.ts` |
 | Chat button on every page (same messenger as SMS) | `src/components/ChatWidget.tsx`, `src/app/api/chat/route.ts` |
+| Hosted storage (Upstash Redis) and shared limits | `src/lib/store/redis.ts`, `src/lib/security/rateLimit.ts` |
+| Pilot mode banner | `src/components/PilotBanner.tsx`, `src/lib/config.ts` |
 | Message simulator (local only) | `src/app/dev/messages`, `src/components/MessageSimulator.tsx` |
 | Read aloud and voice choice | `src/components/ReadAloud.tsx`, `src/lib/i18n/voices.ts` |
 
@@ -163,6 +165,29 @@ Or from a terminal:
 curl -X POST localhost:3000/api/sms -d "From=%2B17185550100" --data-urlencode "Body=HOLA"
 ```
 
+## Publishing it (Netlify)
+
+The site runs on Netlify's free plan. Netlify builds it from this GitHub repository and publishes a new version every time `main` changes. `netlify.toml` sets the build command and Node version.
+
+1. **Create the database.** Sign in at upstash.com (GitHub works), create a free **Redis** database in a US East region, and copy its **REST URL** and **REST token**. It keeps conversations (deleted after 24 hours on their own), feedback, problem reports, partner updates and the usage limits. Without it the site still works, but conversations can lose their place and feedback isn't kept.
+2. **Import the repo.** Sign in at netlify.com with GitHub, choose **Add new project → Import an existing project → GitHub**, and pick `legal-aid-navigator`. Netlify detects Next.js; keep its default settings.
+3. **Add settings** under **Site configuration → Environment variables** (or during import, under **Add environment variables**):
+
+   | Name | Value |
+   | --- | --- |
+   | `UPSTASH_REDIS_REST_URL` | The REST URL from Upstash |
+   | `UPSTASH_REDIS_REST_TOKEN` | The REST token from Upstash (mark it secret) |
+   | `SESSION_HASH_SECRET` | A long random string (required, mark it secret) |
+   | `PARTNER_LINK_SECRET` | Another long random string, for partner update links (secret) |
+   | `PILOT_MODE` | `true` while listings haven't been phone-checked |
+   | `ANTHROPIC_API_KEY` | Optional. Turns on AI understanding for the chat (secret) |
+   | `AI_DAILY_LIMIT` | Optional. Most AI calls per day (default 1,000) |
+
+   Make a random string with `openssl rand -hex 32`.
+4. **Deploy**, then open the address Netlify gives you (something like `legal-aid-navigator.netlify.app`). You can rename it under **Site configuration → Change site name**.
+
+**What changes in production:** the message simulator at `/dev/messages` is turned off; conversations, feedback, problem reports and partner updates are kept in Upstash instead of files; the per-visitor message limit and the daily AI cap are shared across servers; and `/api/sms` answers "not set up yet" until Twilio is connected. Vercel works the same way, with Upstash added from its Storage tab.
+
 ## Connecting Twilio (SMS and WhatsApp)
 
 1. Buy a number in Twilio and set its messaging webhook to `https://<your-domain>/api/sms` (POST).
@@ -171,9 +196,9 @@ curl -X POST localhost:3000/api/sms -d "From=%2B17185550100" --data-urlencode "B
 
 ## Before production
 
-- [ ] Phone-verify every listing (see `docs/VERIFICATION.md`)
+- [ ] Phone-verify every listing (see `docs/VERIFICATION.md`), then turn off `PILOT_MODE`
 - [ ] Attorney and resident review of every message (see `docs/CONTENT_REVIEW.md`)
-- [ ] Replace the in-memory session store and file-based corrections store with Redis or Postgres
+- [x] Move sessions, feedback, problem reports and partner updates to a hosted database (Upstash Redis)
 - [ ] Community review of the Spanish and Chinese translations, then add Traditional Chinese
 - [ ] Budget for Chinese text messages: SMS in Chinese characters fits 70 characters per segment instead of 160, so each reply costs more to send
 - [ ] Opt-in follow-up text ("Did you reach someone?") to measure connections

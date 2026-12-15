@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { ChatWidget } from "@/components/ChatWidget";
+import { PilotBanner } from "@/components/PilotBanner";
+import { pilotMode } from "@/lib/config";
 import "./globals.css";
 import { Logo } from "@/components/Logo";
 
@@ -24,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="sr-only">Skip to content</a>
+        {pilotMode() && <PilotBanner />}
         <header className="site-header">
           <div className="inner">
             <Link href="/" className="brand" aria-label="Brooklyn Legal Aid Navigator, home">

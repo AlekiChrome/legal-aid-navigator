@@ -1,7 +1,6 @@
-import { appendFile, mkdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { JsonlFile, type Log } from "./jsonl";
 
 export const CorrectionInput = z.object({
   listingId: z.string().regex(/^[a-z0-9-]+$/),
@@ -40,31 +39,19 @@ export function toCorrection(input: CorrectionInput, now = new Date()): Correcti
   };
 }
 
-/**
- * Appends corrections to a JSON-lines file. Good enough for local development
- * and a review workflow in git; replace with a database table for production.
- */
-export class FileCorrectionStore implements CorrectionStore {
-  constructor(private file = path.join(process.cwd(), "data", "runtime", "corrections.jsonl")) {}
+/** Stores reports in the app's log: a file locally, Redis in production. */
+export class LogCorrectionStore implements CorrectionStore {
+  constructor(private log: Log<Correction> = JsonlFile.at<Correction>("corrections.jsonl")) {}
 
   async add(input: CorrectionInput) {
     const correction = toCorrection(input);
-    await mkdir(path.dirname(this.file), { recursive: true });
-    await appendFile(this.file, JSON.stringify(correction) + "\n", "utf-8");
+    await this.log.add(correction);
     return correction;
   }
 
-  async list() {
-    try {
-      const raw = await readFile(this.file, "utf-8");
-      return raw
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => JSON.parse(line) as Correction);
-    } catch {
-      return [];
-    }
+  list() {
+    return this.log.list();
   }
 }
 
-export const corrections: CorrectionStore = new FileCorrectionStore();
+export const corrections: CorrectionStore = new LogCorrectionStore();

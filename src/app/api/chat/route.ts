@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const existing = request.headers.get("cookie")?.match(new RegExp(`(?:^|; )${COOKIE}=([\\w-]{36})`))?.[1];
   const id = existing ?? randomUUID();
 
-  if (!allowMessage(id)) return Response.json({ error: "slow down" }, { status: 429 });
+  if (!(await allowMessage(id))) return Response.json({ error: "slow down" }, { status: 429 });
 
   const turn = await handleMessage(`web-${id}`, body.slice(0, MAX_LENGTH));
   const headers = new Headers();

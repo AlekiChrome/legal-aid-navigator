@@ -493,3 +493,7 @@ details.more[open] > summary::after { transform: rotate(-135deg) translate(-3px,
 }
 .results + .share-bar, .results ~ .share-bar { margin-top: 14px; }
 @media (max-width: 480px) { .share-actions { width: 100%; } .share-actions .btn { flex: 1 1 auto; padding: 0 10px; } }
+
+/* Pilot banner: shown on every page while listings aren't phone-checked yet */
+.pilot-banner { padding: 9px 20px; background: var(--accent); color: var(--accent-ink); font-size: 14.5px; line-height: 1.4; text-align: center; }
+.pilot-banner strong { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: rgb(0 0 0 / 0.12); font: 700 12.5px var(--head); letter-spacing: 0.03em; text-transform: uppercase; vertical-align: 1px; }

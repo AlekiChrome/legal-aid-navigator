@@ -1,13 +1,13 @@
 import type { State } from "../conversation/engine";
+import { redis, type Redis } from "./redis";
 
 /**
  * Conversation state keyed by a hashed identifier, kept for 24 hours at most.
  * We store only the step, language, issue category, ZIP and which listings
  * were sent. Never message text.
  *
- * The in-memory store is for local development and a single server. Swap in a
- * Redis or Postgres implementation (same interface, with a TTL) before running
- * on serverless or more than one instance.
+ * In memory for local development; in Redis when it's configured, which
+ * serverless hosts need because each request may run on a different server.
  */
 export interface SessionStore {
   get(key: string): Promise<State | undefined>;
@@ -41,5 +41,24 @@ export class MemorySessionStore implements SessionStore {
   }
 }
 
+/** Sessions shared by every server, expiring after 24 hours on their own. */
+export class RedisSessionStore implements SessionStore {
+  constructor(private r: Redis) {}
+
+  async get(key: string) {
+    const raw = (await this.r.command(["GET", `s:${key}`])) as string | null;
+    return raw ? (JSON.parse(raw) as State) : undefined;
+  }
+
+  async set(key: string, state: State) {
+    await this.r.command(["SET", `s:${key}`, JSON.stringify(state), "PX", SESSION_TTL_MS]);
+  }
+
+  async delete(key: string) {
+    await this.r.command(["DEL", `s:${key}`]);
+  }
+}
+
 const globalForStore = globalThis as unknown as { __sessions?: SessionStore };
-export const sessions: SessionStore = (globalForStore.__sessions ??= new MemorySessionStore());
+const r = redis();
+export const sessions: SessionStore = r ? new RedisSessionStore(r) : (globalForStore.__sessions ??= new MemorySessionStore());
